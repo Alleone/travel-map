@@ -1,0 +1,4612 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_ef3bc0326203a35bb35e0c9e51bd4f89 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+</head>
+<body>
+    
+    
+<div style="
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 10px 18px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    font-family: Arial, sans-serif;
+    text-align: center;
+">
+    <strong>Моя карта путешествий</strong><br>
+    <small>
+        31 стран ·
+        79 зарубежных локаций ·
+        12 российских локаций
+    </small>
+</div>
+    
+            <div class="folium-map" id="map_ef3bc0326203a35bb35e0c9e51bd4f89" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_ef3bc0326203a35bb35e0c9e51bd4f89 = L.map(
+                "map_ef3bc0326203a35bb35e0c9e51bd4f89",
+                {
+                    center: [35.0, 15.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": true,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_ef3bc0326203a35bb35e0c9e51bd4f89);
+
+            
+
+        
+    
+            var tile_layer_7ee58bc7c15f93ba3524b121f580de82 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_7ee58bc7c15f93ba3524b121f580de82.addTo(map_ef3bc0326203a35bb35e0c9e51bd4f89);
+        
+    
+            var tile_layer_c26a2cc361e0da6241f40957d7c4bc17 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var feature_group_fc82fabd08f915e6e2268281ac067905 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_43a9bceb7071b07c5ddad88fd2900529 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_a99ebe817d5977006933f3be70188691 = L.marker(
+                [52.5173885, 13.3951309],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_d981126b385fab605d36b232fa0b7aeb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9366d04b29a31d5c7039f4336328da5c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_91c9db6cc950f601f7e59ef1a4b0bf07 = $(`<div id="html_91c9db6cc950f601f7e59ef1a4b0bf07" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Берлин         </h4>         <p><strong>Страна:</strong>             Германия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Берлин, Германия<br>             Уверенность геокодирования: 2/10         </small>     </div>     </div>`)[0];
+                popup_9366d04b29a31d5c7039f4336328da5c.setContent(html_91c9db6cc950f601f7e59ef1a4b0bf07);
+            
+        
+
+        marker_a99ebe817d5977006933f3be70188691.bindPopup(popup_9366d04b29a31d5c7039f4336328da5c)
+        ;
+
+        
+    
+    
+            marker_a99ebe817d5977006933f3be70188691.bindTooltip(
+                `<div>
+                     Берлин, Германия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a99ebe817d5977006933f3be70188691.setIcon(icon_d981126b385fab605d36b232fa0b7aeb);
+            
+    
+            var marker_706e0758d392a4325c36763849488735 = L.marker(
+                [51.0493286, 13.7381437],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_8ac831a624815209d4c8740aab739d9e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_047a549ead80da65316b94ea7d457a5f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_972875b4bf742417201f92681082f8a4 = $(`<div id="html_972875b4bf742417201f92681082f8a4" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Дрезден         </h4>         <p><strong>Страна:</strong>             Германия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Дрезден, Саксония, Германия<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_047a549ead80da65316b94ea7d457a5f.setContent(html_972875b4bf742417201f92681082f8a4);
+            
+        
+
+        marker_706e0758d392a4325c36763849488735.bindPopup(popup_047a549ead80da65316b94ea7d457a5f)
+        ;
+
+        
+    
+    
+            marker_706e0758d392a4325c36763849488735.bindTooltip(
+                `<div>
+                     Дрезден, Германия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_706e0758d392a4325c36763849488735.setIcon(icon_8ac831a624815209d4c8740aab739d9e);
+            
+    
+            var marker_4205ab1a5676b2f7c80d92c0065d9f09 = L.marker(
+                [52.3744779, 9.7385532],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_53f932032defa5c1152fc8ab71cea6c1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_06b45ec319acc8d7a517ea110263e351 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4a1049496d885a5383278a9786ea882d = $(`<div id="html_4a1049496d885a5383278a9786ea882d" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Ганновер         </h4>         <p><strong>Страна:</strong>             Германия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Ганновер, Нижняя Саксония, Германия<br>             Уверенность геокодирования: 5/10         </small>     </div>     </div>`)[0];
+                popup_06b45ec319acc8d7a517ea110263e351.setContent(html_4a1049496d885a5383278a9786ea882d);
+            
+        
+
+        marker_4205ab1a5676b2f7c80d92c0065d9f09.bindPopup(popup_06b45ec319acc8d7a517ea110263e351)
+        ;
+
+        
+    
+    
+            marker_4205ab1a5676b2f7c80d92c0065d9f09.bindTooltip(
+                `<div>
+                     Ганновер, Германия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4205ab1a5676b2f7c80d92c0065d9f09.setIcon(icon_53f932032defa5c1152fc8ab71cea6c1);
+            
+    
+            var marker_26fbe580a6890e128cbe18431fc96c4c = L.marker(
+                [53.5501721, 10.0013165],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_b523cab7b7479cb7079860275b3e0cf1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b44275d55052342f32f64670a03ff855 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_3d6ff7705d0789c98c7f38149264be90 = $(`<div id="html_3d6ff7705d0789c98c7f38149264be90" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Гамбург         </h4>         <p><strong>Страна:</strong>             Германия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Гамбург, Германия<br>             Уверенность геокодирования: 1/10         </small>     </div>     </div>`)[0];
+                popup_b44275d55052342f32f64670a03ff855.setContent(html_3d6ff7705d0789c98c7f38149264be90);
+            
+        
+
+        marker_26fbe580a6890e128cbe18431fc96c4c.bindPopup(popup_b44275d55052342f32f64670a03ff855)
+        ;
+
+        
+    
+    
+            marker_26fbe580a6890e128cbe18431fc96c4c.bindTooltip(
+                `<div>
+                     Гамбург, Германия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_26fbe580a6890e128cbe18431fc96c4c.setIcon(icon_b523cab7b7479cb7079860275b3e0cf1);
+            
+    
+            var marker_b2d6f5890d58bd21ce92f0c2616192cc = L.marker(
+                [51.2254018, 6.7763137],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_f90e65de14c2fc2702514e6bef2448d9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b3973a3b4bf452df817fe421bbb3c230 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a69c871b24387a65cad6cf205f9321ea = $(`<div id="html_a69c871b24387a65cad6cf205f9321ea" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Дюссельдорф         </h4>         <p><strong>Страна:</strong>             Германия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Дюссельдорф, Северный Рейн — Вестфалия, Германия<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_b3973a3b4bf452df817fe421bbb3c230.setContent(html_a69c871b24387a65cad6cf205f9321ea);
+            
+        
+
+        marker_b2d6f5890d58bd21ce92f0c2616192cc.bindPopup(popup_b3973a3b4bf452df817fe421bbb3c230)
+        ;
+
+        
+    
+    
+            marker_b2d6f5890d58bd21ce92f0c2616192cc.bindTooltip(
+                `<div>
+                     Дюссельдорф, Германия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b2d6f5890d58bd21ce92f0c2616192cc.setIcon(icon_f90e65de14c2fc2702514e6bef2448d9);
+            
+    
+            var marker_484b326c68c7b5346e243853491ad5b8 = L.marker(
+                [50.938361, 6.959974],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_4a51d740ad14f7dd59be73a222316656 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_abcf07369d2fe5cb4e6c553fc1524a8b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_bae1ffa69db0d01ef93515f65f048d89 = $(`<div id="html_bae1ffa69db0d01ef93515f65f048d89" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Кёльн         </h4>         <p><strong>Страна:</strong>             Германия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Кёльн, Северный Рейн — Вестфалия, Германия<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_abcf07369d2fe5cb4e6c553fc1524a8b.setContent(html_bae1ffa69db0d01ef93515f65f048d89);
+            
+        
+
+        marker_484b326c68c7b5346e243853491ad5b8.bindPopup(popup_abcf07369d2fe5cb4e6c553fc1524a8b)
+        ;
+
+        
+    
+    
+            marker_484b326c68c7b5346e243853491ad5b8.bindTooltip(
+                `<div>
+                     Кёльн, Германия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_484b326c68c7b5346e243853491ad5b8.setIcon(icon_4a51d740ad14f7dd59be73a222316656);
+            
+    
+            var marker_13ab254cbc812f712bb0427572738787 = L.marker(
+                [48.1371079, 11.5753822],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_67c337c18e469c81684884804bc9f400 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ea2b0eff9883a5422c85dcb1dc96aa4d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d885d6d19daa5d1298ad096560aa04f6 = $(`<div id="html_d885d6d19daa5d1298ad096560aa04f6" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Мюнхен         </h4>         <p><strong>Страна:</strong>             Германия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Мюнхен, Бавария, Германия<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_ea2b0eff9883a5422c85dcb1dc96aa4d.setContent(html_d885d6d19daa5d1298ad096560aa04f6);
+            
+        
+
+        marker_13ab254cbc812f712bb0427572738787.bindPopup(popup_ea2b0eff9883a5422c85dcb1dc96aa4d)
+        ;
+
+        
+    
+    
+            marker_13ab254cbc812f712bb0427572738787.bindTooltip(
+                `<div>
+                     Мюнхен, Германия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_13ab254cbc812f712bb0427572738787.setIcon(icon_67c337c18e469c81684884804bc9f400);
+            
+    
+            var marker_12eb67eb320f4cb65969ecdb6446f58b = L.marker(
+                [48.7784485, 9.1800132],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_9162027e79591d3db681a13089cf7af7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6260de8d0dbe845a03ee6860443e5f72 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c611f7e8ce268cd5a4e63c459a216842 = $(`<div id="html_c611f7e8ce268cd5a4e63c459a216842" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Штутгарт         </h4>         <p><strong>Страна:</strong>             Германия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Штутгарт, Баден-Вюртемберг, Германия<br>             Уверенность геокодирования: 5/10         </small>     </div>     </div>`)[0];
+                popup_6260de8d0dbe845a03ee6860443e5f72.setContent(html_c611f7e8ce268cd5a4e63c459a216842);
+            
+        
+
+        marker_12eb67eb320f4cb65969ecdb6446f58b.bindPopup(popup_6260de8d0dbe845a03ee6860443e5f72)
+        ;
+
+        
+    
+    
+            marker_12eb67eb320f4cb65969ecdb6446f58b.bindTooltip(
+                `<div>
+                     Штутгарт, Германия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_12eb67eb320f4cb65969ecdb6446f58b.setIcon(icon_9162027e79591d3db681a13089cf7af7);
+            
+    
+            var marker_92a6f01d66054ead3b48c1d4631e5b6e = L.marker(
+                [51.3406321, 12.3747329],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_5ff900abe1c202c3a10a15ef563b5602 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c04d71063abb2e014c521dd08a141b21 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1453edfe83e73bda9fa44bc88d17ccfe = $(`<div id="html_1453edfe83e73bda9fa44bc88d17ccfe" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Лейпциг         </h4>         <p><strong>Страна:</strong>             Германия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Лейпциг, Саксония, Германия<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_c04d71063abb2e014c521dd08a141b21.setContent(html_1453edfe83e73bda9fa44bc88d17ccfe);
+            
+        
+
+        marker_92a6f01d66054ead3b48c1d4631e5b6e.bindPopup(popup_c04d71063abb2e014c521dd08a141b21)
+        ;
+
+        
+    
+    
+            marker_92a6f01d66054ead3b48c1d4631e5b6e.bindTooltip(
+                `<div>
+                     Лейпциг, Германия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_92a6f01d66054ead3b48c1d4631e5b6e.setIcon(icon_5ff900abe1c202c3a10a15ef563b5602);
+            
+    
+            var marker_2db0051061deaf1489652bba4ca8cf4d = L.marker(
+                [50.8323531, 12.918914],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_47fef47ac3f09ae32bf050ac914004f5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_322d267630c4ddbb9cfb54511dc7b390 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8f6ff293521c44c7806ef232d7b2e1cd = $(`<div id="html_8f6ff293521c44c7806ef232d7b2e1cd" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Хемниц         </h4>         <p><strong>Страна:</strong>             Германия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Хемниц, Саксония, Германия<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_322d267630c4ddbb9cfb54511dc7b390.setContent(html_8f6ff293521c44c7806ef232d7b2e1cd);
+            
+        
+
+        marker_2db0051061deaf1489652bba4ca8cf4d.bindPopup(popup_322d267630c4ddbb9cfb54511dc7b390)
+        ;
+
+        
+    
+    
+            marker_2db0051061deaf1489652bba4ca8cf4d.bindTooltip(
+                `<div>
+                     Хемниц, Германия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2db0051061deaf1489652bba4ca8cf4d.setIcon(icon_47fef47ac3f09ae32bf050ac914004f5);
+            
+    
+            var marker_e5108238ef3fb8a79a84f2ab4d3d9839 = L.marker(
+                [47.3744489, 8.5410422],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_d63918aa568f1aea0a586b8e5ccf7f3f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b771a542584f2aa051a5a69fe368c9fc = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d57efd5d95f6e06efc4247be97228ae2 = $(`<div id="html_d57efd5d95f6e06efc4247be97228ae2" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Цюрих         </h4>         <p><strong>Страна:</strong>             Швейцария         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>         <p><strong>Комментарий:</strong> Жили в Швейцарии по несколько месяцев</p>         <hr>         <small>             Найдено как: Цюрих, Bezirk Zürich, Швейцария<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_b771a542584f2aa051a5a69fe368c9fc.setContent(html_d57efd5d95f6e06efc4247be97228ae2);
+            
+        
+
+        marker_e5108238ef3fb8a79a84f2ab4d3d9839.bindPopup(popup_b771a542584f2aa051a5a69fe368c9fc)
+        ;
+
+        
+    
+    
+            marker_e5108238ef3fb8a79a84f2ab4d3d9839.bindTooltip(
+                `<div>
+                     Цюрих, Швейцария
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e5108238ef3fb8a79a84f2ab4d3d9839.setIcon(icon_d63918aa568f1aea0a586b8e5ccf7f3f);
+            
+    
+            var marker_d46b4521d8b028c9853dbfa72be3e40d = L.marker(
+                [47.052144, 8.3058123],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_7dfed955266aaa50be4eff76aa56b4d5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3a3eaca9cbaddf19d445c6c5ba781daf = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7eb0ad90f1bfc590c6fac0265f8600db = $(`<div id="html_7eb0ad90f1bfc590c6fac0265f8600db" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Люцерн         </h4>         <p><strong>Страна:</strong>             Швейцария         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>         <p><strong>Комментарий:</strong> Жили в Швейцарии по несколько месяцев</p>         <hr>         <small>             Найдено как: Luzern, Люцерн, Швейцария<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_3a3eaca9cbaddf19d445c6c5ba781daf.setContent(html_7eb0ad90f1bfc590c6fac0265f8600db);
+            
+        
+
+        marker_d46b4521d8b028c9853dbfa72be3e40d.bindPopup(popup_3a3eaca9cbaddf19d445c6c5ba781daf)
+        ;
+
+        
+    
+    
+            marker_d46b4521d8b028c9853dbfa72be3e40d.bindTooltip(
+                `<div>
+                     Люцерн, Швейцария
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d46b4521d8b028c9853dbfa72be3e40d.setIcon(icon_7dfed955266aaa50be4eff76aa56b4d5);
+            
+    
+            var marker_a5bab02aeffa0bf0f3d70f16fc4ad476 = L.marker(
+                [46.2017559, 6.1466014],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_9a4e020f52686825672b9897682db6be = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_98003d058a48ac1f2074943aa6a79a2d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5034190849f07eba9b5a573d924cbde9 = $(`<div id="html_5034190849f07eba9b5a573d924cbde9" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Женева         </h4>         <p><strong>Страна:</strong>             Швейцария         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>         <p><strong>Комментарий:</strong> Жили в Швейцарии по несколько месяцев</p>         <hr>         <small>             Найдено как: Женева, Швейцария<br>             Уверенность геокодирования: 7/10         </small>     </div>     </div>`)[0];
+                popup_98003d058a48ac1f2074943aa6a79a2d.setContent(html_5034190849f07eba9b5a573d924cbde9);
+            
+        
+
+        marker_a5bab02aeffa0bf0f3d70f16fc4ad476.bindPopup(popup_98003d058a48ac1f2074943aa6a79a2d)
+        ;
+
+        
+    
+    
+            marker_a5bab02aeffa0bf0f3d70f16fc4ad476.bindTooltip(
+                `<div>
+                     Женева, Швейцария
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a5bab02aeffa0bf0f3d70f16fc4ad476.setIcon(icon_9a4e020f52686825672b9897682db6be);
+            
+    
+            var marker_77c6682fb3c6068433eabe55a77d3cc6 = L.marker(
+                [46.3820585, 6.2402791],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_bd6451a27eeba93b244de32fe38e35e1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ec1bc2e7b593f6c429c554da6b2af783 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_50795028bb976e70288c463426f575b6 = $(`<div id="html_50795028bb976e70288c463426f575b6" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Нион         </h4>         <p><strong>Страна:</strong>             Швейцария         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>         <p><strong>Комментарий:</strong> Жили в Швейцарии по несколько месяцев</p>         <hr>         <small>             Найдено как: 1260 Nyon, Швейцария<br>             Уверенность геокодирования: 7/10         </small>     </div>     </div>`)[0];
+                popup_ec1bc2e7b593f6c429c554da6b2af783.setContent(html_50795028bb976e70288c463426f575b6);
+            
+        
+
+        marker_77c6682fb3c6068433eabe55a77d3cc6.bindPopup(popup_ec1bc2e7b593f6c429c554da6b2af783)
+        ;
+
+        
+    
+    
+            marker_77c6682fb3c6068433eabe55a77d3cc6.bindTooltip(
+                `<div>
+                     Нион, Швейцария
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_77c6682fb3c6068433eabe55a77d3cc6.setIcon(icon_bd6451a27eeba93b244de32fe38e35e1);
+            
+    
+            var marker_c9709cd10b840f71a6c8bf68d8e684ab = L.marker(
+                [45.9696586, 8.9597751],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_c8669f279744789e0326013134e0397d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2452cd05a3bbe59326118ab5938955de = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e7201b3644e4a10bcb5e50c07c98f2bc = $(`<div id="html_e7201b3644e4a10bcb5e50c07c98f2bc" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Лугано         </h4>         <p><strong>Страна:</strong>             Швейцария         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>         <p><strong>Комментарий:</strong> Жили в Швейцарии по несколько месяцев</p>         <hr>         <small>             Найдено как: Лугано, 6815 Circolo di Carona, Швейцария<br>             Уверенность геокодирования: 5/10         </small>     </div>     </div>`)[0];
+                popup_2452cd05a3bbe59326118ab5938955de.setContent(html_e7201b3644e4a10bcb5e50c07c98f2bc);
+            
+        
+
+        marker_c9709cd10b840f71a6c8bf68d8e684ab.bindPopup(popup_2452cd05a3bbe59326118ab5938955de)
+        ;
+
+        
+    
+    
+            marker_c9709cd10b840f71a6c8bf68d8e684ab.bindTooltip(
+                `<div>
+                     Лугано, Швейцария
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c9709cd10b840f71a6c8bf68d8e684ab.setIcon(icon_c8669f279744789e0326013134e0397d);
+            
+    
+            var marker_78a38370f7ef1d9bf8baeb4bd87c6c95 = L.marker(
+                [46.6242733, 8.0367462],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_fd4f4fce66598bcd9c4ca44eed2ae2e9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9433323dc229cd4151bf8d2f78302b49 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_18a7383c14d74bcb9ccd95a545513814 = $(`<div id="html_18a7383c14d74bcb9ccd95a545513814" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Гриндельвальд         </h4>         <p><strong>Страна:</strong>             Швейцария         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>         <p><strong>Комментарий:</strong> Жили в Швейцарии по несколько месяцев</p>         <hr>         <small>             Найдено как: 3818 Grindelwald, Швейцария<br>             Уверенность геокодирования: 5/10         </small>     </div>     </div>`)[0];
+                popup_9433323dc229cd4151bf8d2f78302b49.setContent(html_18a7383c14d74bcb9ccd95a545513814);
+            
+        
+
+        marker_78a38370f7ef1d9bf8baeb4bd87c6c95.bindPopup(popup_9433323dc229cd4151bf8d2f78302b49)
+        ;
+
+        
+    
+    
+            marker_78a38370f7ef1d9bf8baeb4bd87c6c95.bindTooltip(
+                `<div>
+                     Гриндельвальд, Швейцария
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_78a38370f7ef1d9bf8baeb4bd87c6c95.setIcon(icon_fd4f4fce66598bcd9c4ca44eed2ae2e9);
+            
+    
+            var marker_3850c2cd02d6f58d8e08f933b667c89e = L.marker(
+                [47.425618, 9.3762397],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_13b21091631b6a2ee0e65db83f28a3ad = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dda94a4b5f0da4ec1da9a2edbb75dfb9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7c4662e71ce37ae3c93b9024abd9a6f0 = $(`<div id="html_7c4662e71ce37ae3c93b9024abd9a6f0" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Санкт-Галлен         </h4>         <p><strong>Страна:</strong>             Швейцария         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>         <p><strong>Комментарий:</strong> Жили в Швейцарии по несколько месяцев</p>         <hr>         <small>             Найдено как: St. Gallen, Санкт-Галлен, Швейцария<br>             Уверенность геокодирования: 7/10         </small>     </div>     </div>`)[0];
+                popup_dda94a4b5f0da4ec1da9a2edbb75dfb9.setContent(html_7c4662e71ce37ae3c93b9024abd9a6f0);
+            
+        
+
+        marker_3850c2cd02d6f58d8e08f933b667c89e.bindPopup(popup_dda94a4b5f0da4ec1da9a2edbb75dfb9)
+        ;
+
+        
+    
+    
+            marker_3850c2cd02d6f58d8e08f933b667c89e.bindTooltip(
+                `<div>
+                     Санкт-Галлен, Швейцария
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3850c2cd02d6f58d8e08f933b667c89e.setIcon(icon_13b21091631b6a2ee0e65db83f28a3ad);
+            
+    
+            var marker_8c415d741409ebe2809b2d17f19254cc = L.marker(
+                [38.8950982, -77.0363849],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_401ba2285be0306afec16899ce9ce6ee = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a19d685678e2ee21448f9f0f03744f26 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6b3d0ff1f1c11e462c82d72ec1da6129 = $(`<div id="html_6b3d0ff1f1c11e462c82d72ec1da6129" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Вашингтон DC         </h4>         <p><strong>Страна:</strong>             США         </p>         <p><strong>Регион:</strong>             Северная Америка         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Вашингтон, Округ Колумбия, Соединённые Штаты Америки<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_a19d685678e2ee21448f9f0f03744f26.setContent(html_6b3d0ff1f1c11e462c82d72ec1da6129);
+            
+        
+
+        marker_8c415d741409ebe2809b2d17f19254cc.bindPopup(popup_a19d685678e2ee21448f9f0f03744f26)
+        ;
+
+        
+    
+    
+            marker_8c415d741409ebe2809b2d17f19254cc.bindTooltip(
+                `<div>
+                     Вашингтон DC, США
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8c415d741409ebe2809b2d17f19254cc.setIcon(icon_401ba2285be0306afec16899ce9ce6ee);
+            
+    
+            var marker_8fb279a4f884812cf22aa590f37e9bb7 = L.marker(
+                [33.4484367, -112.074141],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_bf292c990d5315f61955ec7c02d2faa7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ba1f309de6a1528aa90112c3bf54db66 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ab80dde5bb7af3874df744ef15801462 = $(`<div id="html_ab80dde5bb7af3874df744ef15801462" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Финикс Аризона         </h4>         <p><strong>Страна:</strong>             США         </p>         <p><strong>Регион:</strong>             Северная Америка         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Финикс, Аризона, Соединённые Штаты Америки<br>             Уверенность геокодирования: 1/10         </small>     </div>     </div>`)[0];
+                popup_ba1f309de6a1528aa90112c3bf54db66.setContent(html_ab80dde5bb7af3874df744ef15801462);
+            
+        
+
+        marker_8fb279a4f884812cf22aa590f37e9bb7.bindPopup(popup_ba1f309de6a1528aa90112c3bf54db66)
+        ;
+
+        
+    
+    
+            marker_8fb279a4f884812cf22aa590f37e9bb7.bindTooltip(
+                `<div>
+                     Финикс Аризона, США
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8fb279a4f884812cf22aa590f37e9bb7.setIcon(icon_bf292c990d5315f61955ec7c02d2faa7);
+            
+    
+            var marker_a479be4c92f7d2c7c9763fa6f8ec72b8 = L.marker(
+                [35.187133, -117.885359],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_d9664fc022591200d660508a6bd9d6c5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3f50fd52e209439f63d720f3d7406f50 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_63221dae5bfdfaa97903dabbd1c1848c = $(`<div id="html_63221dae5bfdfaa97903dabbd1c1848c" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Лос-Анджелес Калифорния         </h4>         <p><strong>Страна:</strong>             США         </p>         <p><strong>Регион:</strong>             Северная Америка         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: California City, California, United States of America<br>             Уверенность геокодирования: 8/10         </small>     </div>     </div>`)[0];
+                popup_3f50fd52e209439f63d720f3d7406f50.setContent(html_63221dae5bfdfaa97903dabbd1c1848c);
+            
+        
+
+        marker_a479be4c92f7d2c7c9763fa6f8ec72b8.bindPopup(popup_3f50fd52e209439f63d720f3d7406f50)
+        ;
+
+        
+    
+    
+            marker_a479be4c92f7d2c7c9763fa6f8ec72b8.bindTooltip(
+                `<div>
+                     Лос-Анджелес Калифорния, США
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a479be4c92f7d2c7c9763fa6f8ec72b8.setIcon(icon_d9664fc022591200d660508a6bd9d6c5);
+            
+    
+            var marker_38c044e1bc18be5ad536e58fa11ad8fa = L.marker(
+                [25.7741566, -80.1935973],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_3a70fc58489d198473690e7d24bffea6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_31889178e788f310f5683a795525a19d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ab3986f0fee5adbda55a8fa7dd4a71c8 = $(`<div id="html_ab3986f0fee5adbda55a8fa7dd4a71c8" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Майами Флорида         </h4>         <p><strong>Страна:</strong>             США         </p>         <p><strong>Регион:</strong>             Северная Америка         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Майами, Флорида, Соединённые Штаты Америки<br>             Уверенность геокодирования: 5/10         </small>     </div>     </div>`)[0];
+                popup_31889178e788f310f5683a795525a19d.setContent(html_ab3986f0fee5adbda55a8fa7dd4a71c8);
+            
+        
+
+        marker_38c044e1bc18be5ad536e58fa11ad8fa.bindPopup(popup_31889178e788f310f5683a795525a19d)
+        ;
+
+        
+    
+    
+            marker_38c044e1bc18be5ad536e58fa11ad8fa.bindTooltip(
+                `<div>
+                     Майами Флорида, США
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_38c044e1bc18be5ad536e58fa11ad8fa.setIcon(icon_3a70fc58489d198473690e7d24bffea6);
+            
+    
+            var marker_53c6fef2ac87872437a821f5fbd85c96 = L.marker(
+                [53.3493795, -6.2605593],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_44789f11951863724eee60a109b688bc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_573f02ce05065bc1c1d351ade2393c5f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ba27e65defd72acc16a3842f4eb7156b = $(`<div id="html_ba27e65defd72acc16a3842f4eb7156b" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Дублин         </h4>         <p><strong>Страна:</strong>             Ирландия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>         <p><strong>Комментарий:</strong> Жили в Дублине около года</p>         <hr>         <small>             Найдено как: Дублин, Ирландия<br>             Уверенность геокодирования: 5/10         </small>     </div>     </div>`)[0];
+                popup_573f02ce05065bc1c1d351ade2393c5f.setContent(html_ba27e65defd72acc16a3842f4eb7156b);
+            
+        
+
+        marker_53c6fef2ac87872437a821f5fbd85c96.bindPopup(popup_573f02ce05065bc1c1d351ade2393c5f)
+        ;
+
+        
+    
+    
+            marker_53c6fef2ac87872437a821f5fbd85c96.bindTooltip(
+                `<div>
+                     Дублин, Ирландия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_53c6fef2ac87872437a821f5fbd85c96.setIcon(icon_44789f11951863724eee60a109b688bc);
+            
+    
+            var marker_6217d3623cbf890a13053f87e93b773b = L.marker(
+                [51.8985136, -8.4726423],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_e26a51c397b98cc7d1c5e17288894746 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_51ad7b38c81b8d56bf6734a1c27308c6 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_3aa37dd8f0793e375528190c94eef0db = $(`<div id="html_3aa37dd8f0793e375528190c94eef0db" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Корк         </h4>         <p><strong>Страна:</strong>             Ирландия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Корк, Ирландия<br>             Уверенность геокодирования: 5/10         </small>     </div>     </div>`)[0];
+                popup_51ad7b38c81b8d56bf6734a1c27308c6.setContent(html_3aa37dd8f0793e375528190c94eef0db);
+            
+        
+
+        marker_6217d3623cbf890a13053f87e93b773b.bindPopup(popup_51ad7b38c81b8d56bf6734a1c27308c6)
+        ;
+
+        
+    
+    
+            marker_6217d3623cbf890a13053f87e93b773b.bindTooltip(
+                `<div>
+                     Корк, Ирландия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6217d3623cbf890a13053f87e93b773b.setIcon(icon_e26a51c397b98cc7d1c5e17288894746);
+            
+    
+            var marker_9983f4a40d266fabe623c7e9e41eddad = L.marker(
+                [53.2744122, -9.0490601],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_1ad229d6c21531e08b186062e8933871 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1f86cfd6dcc9fc1adbfa4a5d12d0b3b5 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_f420ca2aa313b6595f52747e811f0f4c = $(`<div id="html_f420ca2aa313b6595f52747e811f0f4c" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Голуэй         </h4>         <p><strong>Страна:</strong>             Ирландия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Голуэй, County Galway, Ирландия<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_1f86cfd6dcc9fc1adbfa4a5d12d0b3b5.setContent(html_f420ca2aa313b6595f52747e811f0f4c);
+            
+        
+
+        marker_9983f4a40d266fabe623c7e9e41eddad.bindPopup(popup_1f86cfd6dcc9fc1adbfa4a5d12d0b3b5)
+        ;
+
+        
+    
+    
+            marker_9983f4a40d266fabe623c7e9e41eddad.bindTooltip(
+                `<div>
+                     Голуэй, Ирландия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9983f4a40d266fabe623c7e9e41eddad.setIcon(icon_1ad229d6c21531e08b186062e8933871);
+            
+    
+            var marker_eb67ab122e90b30359d586c63078e115 = L.marker(
+                [51.8502284, -8.2950649],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_89f840c0205ff0f0ea1a2f437ec56602 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9d60efe8434c77e5569f61e9d3aeb9bb = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1670f6d2bac7380c67d3a6a99d64bab5 = $(`<div id="html_1670f6d2bac7380c67d3a6a99d64bab5" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Ков         </h4>         <p><strong>Страна:</strong>             Ирландия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Ков, Корк, Ирландия<br>             Уверенность геокодирования: 7/10         </small>     </div>     </div>`)[0];
+                popup_9d60efe8434c77e5569f61e9d3aeb9bb.setContent(html_1670f6d2bac7380c67d3a6a99d64bab5);
+            
+        
+
+        marker_eb67ab122e90b30359d586c63078e115.bindPopup(popup_9d60efe8434c77e5569f61e9d3aeb9bb)
+        ;
+
+        
+    
+    
+            marker_eb67ab122e90b30359d586c63078e115.bindTooltip(
+                `<div>
+                     Ков, Ирландия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_eb67ab122e90b30359d586c63078e115.setIcon(icon_89f840c0205ff0f0ea1a2f437ec56602);
+            
+    
+            var marker_a6f2d2ab1b5eebb81f2edc52bbcace62 = L.marker(
+                [50.8467372, 4.352493],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_6fe6c0911f9a58beba3d6d2c77365c62 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_296122273d06536c004aafa56c3af8ef = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_bbc1bad8dfb2a7d6b1ecddbf79149c57 = $(`<div id="html_bbc1bad8dfb2a7d6b1ecddbf79149c57" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Брюссель         </h4>         <p><strong>Страна:</strong>             Бельгия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             3         </p>                  <hr>         <small>             Найдено как: Брюссель, Brussel-Hoofdstad - Bruxelles-Capitale, Бельгия<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_296122273d06536c004aafa56c3af8ef.setContent(html_bbc1bad8dfb2a7d6b1ecddbf79149c57);
+            
+        
+
+        marker_a6f2d2ab1b5eebb81f2edc52bbcace62.bindPopup(popup_296122273d06536c004aafa56c3af8ef)
+        ;
+
+        
+    
+    
+            marker_a6f2d2ab1b5eebb81f2edc52bbcace62.bindTooltip(
+                `<div>
+                     Брюссель, Бельгия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a6f2d2ab1b5eebb81f2edc52bbcace62.setIcon(icon_6fe6c0911f9a58beba3d6d2c77365c62);
+            
+    
+            var marker_87175a45432f7b596d3beb0603d45371 = L.marker(
+                [51.2211097, 4.3997081],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_65ece23d4e9bf3763cec9b3e17a50204 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3de0011dbb1922b75914447544a09f07 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5a10bfbcf45730d1052b2a11d9ec6f1d = $(`<div id="html_5a10bfbcf45730d1052b2a11d9ec6f1d" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Антверпен         </h4>         <p><strong>Страна:</strong>             Бельгия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Антверпен, Бельгия<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_3de0011dbb1922b75914447544a09f07.setContent(html_5a10bfbcf45730d1052b2a11d9ec6f1d);
+            
+        
+
+        marker_87175a45432f7b596d3beb0603d45371.bindPopup(popup_3de0011dbb1922b75914447544a09f07)
+        ;
+
+        
+    
+    
+            marker_87175a45432f7b596d3beb0603d45371.bindTooltip(
+                `<div>
+                     Антверпен, Бельгия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_87175a45432f7b596d3beb0603d45371.setIcon(icon_65ece23d4e9bf3763cec9b3e17a50204);
+            
+    
+            var marker_77ea7766879a31c64ae7c3330c761b18 = L.marker(
+                [51.0538286, 3.7250121],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_652fa957fd7e65e52d7bc0a86da54f50 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9d8c25f3ef927c8c9844ac1ca72113bc = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_454d09e832bf3466f90ad0207975d49e = $(`<div id="html_454d09e832bf3466f90ad0207975d49e" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Гент         </h4>         <p><strong>Страна:</strong>             Бельгия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Гент, Бельгия<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_9d8c25f3ef927c8c9844ac1ca72113bc.setContent(html_454d09e832bf3466f90ad0207975d49e);
+            
+        
+
+        marker_77ea7766879a31c64ae7c3330c761b18.bindPopup(popup_9d8c25f3ef927c8c9844ac1ca72113bc)
+        ;
+
+        
+    
+    
+            marker_77ea7766879a31c64ae7c3330c761b18.bindTooltip(
+                `<div>
+                     Гент, Бельгия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_77ea7766879a31c64ae7c3330c761b18.setIcon(icon_652fa957fd7e65e52d7bc0a86da54f50);
+            
+    
+            var marker_9fa98ce6ae767d9d1eae1e480804440c = L.marker(
+                [50.6450944, 5.5736112],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_43a5f013aa2b2a2f8205444b4e6941b4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5f0cbef4093e934602aff4db67e562ad = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_64e56eb0fa34f50fe7f2db5f5aea3016 = $(`<div id="html_64e56eb0fa34f50fe7f2db5f5aea3016" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Льеж         </h4>         <p><strong>Страна:</strong>             Бельгия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Льеж, Бельгия<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_5f0cbef4093e934602aff4db67e562ad.setContent(html_64e56eb0fa34f50fe7f2db5f5aea3016);
+            
+        
+
+        marker_9fa98ce6ae767d9d1eae1e480804440c.bindPopup(popup_5f0cbef4093e934602aff4db67e562ad)
+        ;
+
+        
+    
+    
+            marker_9fa98ce6ae767d9d1eae1e480804440c.bindTooltip(
+                `<div>
+                     Льеж, Бельгия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9fa98ce6ae767d9d1eae1e480804440c.setIcon(icon_43a5f013aa2b2a2f8205444b4e6941b4);
+            
+    
+            var marker_0d84fba423e7bd85a5e6fe93a4c66f76 = L.marker(
+                [48.8534951, 2.3483915],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_f40c4ea063fe8faf970fbca2d37c38fe = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_baa9bd2a32ab3cf45440ea2674d2b4a4 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7e0ff88027400fb75426a17131f9155c = $(`<div id="html_7e0ff88027400fb75426a17131f9155c" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Париж         </h4>         <p><strong>Страна:</strong>             Франция         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Париж, Франция<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_baa9bd2a32ab3cf45440ea2674d2b4a4.setContent(html_7e0ff88027400fb75426a17131f9155c);
+            
+        
+
+        marker_0d84fba423e7bd85a5e6fe93a4c66f76.bindPopup(popup_baa9bd2a32ab3cf45440ea2674d2b4a4)
+        ;
+
+        
+    
+    
+            marker_0d84fba423e7bd85a5e6fe93a4c66f76.bindTooltip(
+                `<div>
+                     Париж, Франция
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0d84fba423e7bd85a5e6fe93a4c66f76.setIcon(icon_f40c4ea063fe8faf970fbca2d37c38fe);
+            
+    
+            var marker_06500254770529c4e5978fb30fed7470 = L.marker(
+                [45.1875602, 5.7357819],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_4fb6bfd8baf9913dd0590d48657bfffc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_68e489c0ac88102a406fce5360eee021 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_97e9efafb637a040d1cb08f94180beab = $(`<div id="html_97e9efafb637a040d1cb08f94180beab" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Гренобль         </h4>         <p><strong>Страна:</strong>             Франция         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Гренобль, Изер, Франция<br>             Уверенность геокодирования: 7/10         </small>     </div>     </div>`)[0];
+                popup_68e489c0ac88102a406fce5360eee021.setContent(html_97e9efafb637a040d1cb08f94180beab);
+            
+        
+
+        marker_06500254770529c4e5978fb30fed7470.bindPopup(popup_68e489c0ac88102a406fce5360eee021)
+        ;
+
+        
+    
+    
+            marker_06500254770529c4e5978fb30fed7470.bindTooltip(
+                `<div>
+                     Гренобль, Франция
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_06500254770529c4e5978fb30fed7470.setIcon(icon_4fb6bfd8baf9913dd0590d48657bfffc);
+            
+    
+            var marker_556c077556f40434bda934ed79cd7995 = L.marker(
+                [48.1113387, -1.6800198],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_2659ed851ac1fb84875eb3862236788d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ec5d2c16c2778911a5b2c7a29449e614 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e0e01289d1978865f42a87963b811e02 = $(`<div id="html_e0e01289d1978865f42a87963b811e02" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Ренн         </h4>         <p><strong>Страна:</strong>             Франция         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Ренн, Иль и Вилен, Франция<br>             Уверенность геокодирования: 7/10         </small>     </div>     </div>`)[0];
+                popup_ec5d2c16c2778911a5b2c7a29449e614.setContent(html_e0e01289d1978865f42a87963b811e02);
+            
+        
+
+        marker_556c077556f40434bda934ed79cd7995.bindPopup(popup_ec5d2c16c2778911a5b2c7a29449e614)
+        ;
+
+        
+    
+    
+            marker_556c077556f40434bda934ed79cd7995.bindTooltip(
+                `<div>
+                     Ренн, Франция
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_556c077556f40434bda934ed79cd7995.setIcon(icon_2659ed851ac1fb84875eb3862236788d);
+            
+    
+            var marker_ea55543dfbc2c659adfeb136b551269a = L.marker(
+                [50.6365654, 3.0635282],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_63d49b26e17ea6e73432a13d2f2e940f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8e3a1aa108bbc8b9ba7a1c87f858e397 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ce60646e381a4c8901994241d4d71c82 = $(`<div id="html_ce60646e381a4c8901994241d4d71c82" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Лилль         </h4>         <p><strong>Страна:</strong>             Франция         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Лилль, Нор, Франция<br>             Уверенность геокодирования: 7/10         </small>     </div>     </div>`)[0];
+                popup_8e3a1aa108bbc8b9ba7a1c87f858e397.setContent(html_ce60646e381a4c8901994241d4d71c82);
+            
+        
+
+        marker_ea55543dfbc2c659adfeb136b551269a.bindPopup(popup_8e3a1aa108bbc8b9ba7a1c87f858e397)
+        ;
+
+        
+    
+    
+            marker_ea55543dfbc2c659adfeb136b551269a.bindTooltip(
+                `<div>
+                     Лилль, Франция
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ea55543dfbc2c659adfeb136b551269a.setIcon(icon_63d49b26e17ea6e73432a13d2f2e940f);
+            
+    
+            var marker_751eb4d9da2c911f303ee8d87aae8456 = L.marker(
+                [31.2312707, 121.4700152],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_73313c4dd856a7ca8985b65c4f4bd25d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_92ef841daf7d0cf74446e0c9c19989f0 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e935c0e8cb918bc5f27fa4e0f8597694 = $(`<div id="html_e935c0e8cb918bc5f27fa4e0f8597694" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Шанхай         </h4>         <p><strong>Страна:</strong>             Китай         </p>         <p><strong>Регион:</strong>             Азия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Шанхай, Китай<br>             Уверенность геокодирования: 1/10         </small>     </div>     </div>`)[0];
+                popup_92ef841daf7d0cf74446e0c9c19989f0.setContent(html_e935c0e8cb918bc5f27fa4e0f8597694);
+            
+        
+
+        marker_751eb4d9da2c911f303ee8d87aae8456.bindPopup(popup_92ef841daf7d0cf74446e0c9c19989f0)
+        ;
+
+        
+    
+    
+            marker_751eb4d9da2c911f303ee8d87aae8456.bindTooltip(
+                `<div>
+                     Шанхай, Китай
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_751eb4d9da2c911f303ee8d87aae8456.setIcon(icon_73313c4dd856a7ca8985b65c4f4bd25d);
+            
+    
+            var marker_2af0d80021d4d2d5982f8ace6645beb6 = L.marker(
+                [36.0663249, 120.3777659],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_b8a484566a8fee705e6ee4785e696c0c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_47c67376ca0132e7c199b52ce84d9d63 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_3896d65ec6b9b32c6600796da50b1ce6 = $(`<div id="html_3896d65ec6b9b32c6600796da50b1ce6" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Циндао         </h4>         <p><strong>Страна:</strong>             Китай         </p>         <p><strong>Регион:</strong>             Азия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Циндао, Шаньдун, Китай<br>             Уверенность геокодирования: 1/10         </small>     </div>     </div>`)[0];
+                popup_47c67376ca0132e7c199b52ce84d9d63.setContent(html_3896d65ec6b9b32c6600796da50b1ce6);
+            
+        
+
+        marker_2af0d80021d4d2d5982f8ace6645beb6.bindPopup(popup_47c67376ca0132e7c199b52ce84d9d63)
+        ;
+
+        
+    
+    
+            marker_2af0d80021d4d2d5982f8ace6645beb6.bindTooltip(
+                `<div>
+                     Циндао, Китай
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2af0d80021d4d2d5982f8ace6645beb6.setIcon(icon_b8a484566a8fee705e6ee4785e696c0c);
+            
+    
+            var marker_bf2721408b4a9aefeaf2517f55a26318 = L.marker(
+                [39.9057136, 116.3912972],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_16db7bb017aa4a76b3e421f55011134e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_781d5879777f56b20375589f7b845fe7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_dd7b90876ad3151e2198c54b1996b7bc = $(`<div id="html_dd7b90876ad3151e2198c54b1996b7bc" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Пекин         </h4>         <p><strong>Страна:</strong>             Китай         </p>         <p><strong>Регион:</strong>             Азия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Пекин, Китай<br>             Уверенность геокодирования: 1/10         </small>     </div>     </div>`)[0];
+                popup_781d5879777f56b20375589f7b845fe7.setContent(html_dd7b90876ad3151e2198c54b1996b7bc);
+            
+        
+
+        marker_bf2721408b4a9aefeaf2517f55a26318.bindPopup(popup_781d5879777f56b20375589f7b845fe7)
+        ;
+
+        
+    
+    
+            marker_bf2721408b4a9aefeaf2517f55a26318.bindTooltip(
+                `<div>
+                     Пекин, Китай
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bf2721408b4a9aefeaf2517f55a26318.setIcon(icon_16db7bb017aa4a76b3e421f55011134e);
+            
+    
+            var marker_6d3f0acc3c130a52d27a595aa3deefb5 = L.marker(
+                [41.006381, 28.9758715],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_ceebd34bf4ec24f0c48e0bd5138461ad = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_76efdd01d152cac54505f9132a8ab4a6 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2f1046eae3021268ac1c8915aa1d5ec4 = $(`<div id="html_2f1046eae3021268ac1c8915aa1d5ec4" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Стамбул         </h4>         <p><strong>Страна:</strong>             Турция         </p>         <p><strong>Регион:</strong>             Европа и Азия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Стамбул, Турция<br>             Уверенность геокодирования: 3/10         </small>     </div>     </div>`)[0];
+                popup_76efdd01d152cac54505f9132a8ab4a6.setContent(html_2f1046eae3021268ac1c8915aa1d5ec4);
+            
+        
+
+        marker_6d3f0acc3c130a52d27a595aa3deefb5.bindPopup(popup_76efdd01d152cac54505f9132a8ab4a6)
+        ;
+
+        
+    
+    
+            marker_6d3f0acc3c130a52d27a595aa3deefb5.bindTooltip(
+                `<div>
+                     Стамбул, Турция
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6d3f0acc3c130a52d27a595aa3deefb5.setIcon(icon_ceebd34bf4ec24f0c48e0bd5138461ad);
+            
+    
+            var marker_eab558fadd16e147672aa4e9013b0347 = L.marker(
+                [36.8865728, 30.7030242],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_7d12f13225f85d356f347ededeb2fd25 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a7d5935c017b694878093b741593405e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8b004fcd7af9a374c0743d6203bad73d = $(`<div id="html_8b004fcd7af9a374c0743d6203bad73d" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Анталия         </h4>         <p><strong>Страна:</strong>             Турция         </p>         <p><strong>Регион:</strong>             Европа и Азия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Анталья, Турция<br>             Уверенность геокодирования: 3/10         </small>     </div>     </div>`)[0];
+                popup_a7d5935c017b694878093b741593405e.setContent(html_8b004fcd7af9a374c0743d6203bad73d);
+            
+        
+
+        marker_eab558fadd16e147672aa4e9013b0347.bindPopup(popup_a7d5935c017b694878093b741593405e)
+        ;
+
+        
+    
+    
+            marker_eab558fadd16e147672aa4e9013b0347.bindTooltip(
+                `<div>
+                     Анталия, Турция
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_eab558fadd16e147672aa4e9013b0347.setIcon(icon_7d12f13225f85d356f347ededeb2fd25);
+            
+    
+            var marker_8b1671a0b8d7a98e0482a24983eae87c = L.marker(
+                [36.6013823, 30.5638561],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_98b836d166c647b76d1d73bca5e47d72 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_864bc7c7e523004670c7725e158a80d1 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_427e63d1a7ba8f5268318626afdcc6dc = $(`<div id="html_427e63d1a7ba8f5268318626afdcc6dc" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Кемер         </h4>         <p><strong>Страна:</strong>             Турция         </p>         <p><strong>Регион:</strong>             Европа и Азия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Кемер, Анталья, Турция<br>             Уверенность геокодирования: 3/10         </small>     </div>     </div>`)[0];
+                popup_864bc7c7e523004670c7725e158a80d1.setContent(html_427e63d1a7ba8f5268318626afdcc6dc);
+            
+        
+
+        marker_8b1671a0b8d7a98e0482a24983eae87c.bindPopup(popup_864bc7c7e523004670c7725e158a80d1)
+        ;
+
+        
+    
+    
+            marker_8b1671a0b8d7a98e0482a24983eae87c.bindTooltip(
+                `<div>
+                     Кемер, Турция
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8b1671a0b8d7a98e0482a24983eae87c.setIcon(icon_98b836d166c647b76d1d73bca5e47d72);
+            
+    
+            var marker_1bdd36b32b8dda5bb0cd8977383eb3a8 = L.marker(
+                [52.3730796, 4.8924534],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_919fc1e27929ccadfa8b07f749f66b64 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b36100d4c59dfb5286b0a0a0ea278de2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2b99df91cc5ee04d799f1895cfe34f8f = $(`<div id="html_2b99df91cc5ee04d799f1895cfe34f8f" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Амстердам         </h4>         <p><strong>Страна:</strong>             Нидерланды         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Амстердам, Северная Голландия, Нидерланды<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_b36100d4c59dfb5286b0a0a0ea278de2.setContent(html_2b99df91cc5ee04d799f1895cfe34f8f);
+            
+        
+
+        marker_1bdd36b32b8dda5bb0cd8977383eb3a8.bindPopup(popup_b36100d4c59dfb5286b0a0a0ea278de2)
+        ;
+
+        
+    
+    
+            marker_1bdd36b32b8dda5bb0cd8977383eb3a8.bindTooltip(
+                `<div>
+                     Амстердам, Нидерланды
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1bdd36b32b8dda5bb0cd8977383eb3a8.setIcon(icon_919fc1e27929ccadfa8b07f749f66b64);
+            
+    
+            var marker_d09fea1b94e433327e317f598e851405 = L.marker(
+                [51.4392648, 5.478633],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_255b2cdf595c56e68e0a3c8b66b18adc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a3c7334db45534756d8a305ce00c831c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7ca9b955ba38c0fe1f8acedc7fcbfe69 = $(`<div id="html_7ca9b955ba38c0fe1f8acedc7fcbfe69" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Эйндховен         </h4>         <p><strong>Страна:</strong>             Нидерланды         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Эйндховен, Северный Брабант, Нидерланды<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_a3c7334db45534756d8a305ce00c831c.setContent(html_7ca9b955ba38c0fe1f8acedc7fcbfe69);
+            
+        
+
+        marker_d09fea1b94e433327e317f598e851405.bindPopup(popup_a3c7334db45534756d8a305ce00c831c)
+        ;
+
+        
+    
+    
+            marker_d09fea1b94e433327e317f598e851405.bindTooltip(
+                `<div>
+                     Эйндховен, Нидерланды
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d09fea1b94e433327e317f598e851405.setIcon(icon_255b2cdf595c56e68e0a3c8b66b18adc);
+            
+    
+            var marker_dce29a524365a8683518fb3a04fcada6 = L.marker(
+                [52.2698936, 4.4526857],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_21238ea30a796654e26edf6ddd6d6839 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9318fe3c80929c0cce6d608ecb52bb35 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c190828bf6388707c1911d0a6693b5c1 = $(`<div id="html_c190828bf6388707c1911d0a6693b5c1" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Нордвейк         </h4>         <p><strong>Страна:</strong>             Нидерланды         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Noordwijk, Нордвейк, Южная Голландия, Нидерланды<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_9318fe3c80929c0cce6d608ecb52bb35.setContent(html_c190828bf6388707c1911d0a6693b5c1);
+            
+        
+
+        marker_dce29a524365a8683518fb3a04fcada6.bindPopup(popup_9318fe3c80929c0cce6d608ecb52bb35)
+        ;
+
+        
+    
+    
+            marker_dce29a524365a8683518fb3a04fcada6.bindTooltip(
+                `<div>
+                     Нордвейк, Нидерланды
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_dce29a524365a8683518fb3a04fcada6.setIcon(icon_21238ea30a796654e26edf6ddd6d6839);
+            
+    
+            var marker_2a3e264e054d2d194bb03ca30e0288c0 = L.marker(
+                [18.556551, -68.3691611],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_90496df40763015a9c5ea3edbc6b8497 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e40951fb01ec4257a24b9b7d10b10276 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7cd6632bf99ab8fc3e3d7be5137da5aa = $(`<div id="html_7cd6632bf99ab8fc3e3d7be5137da5aa" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Пунта-Кана         </h4>         <p><strong>Страна:</strong>             Доминиканская Респ.         </p>         <p><strong>Регион:</strong>             Карибский регион         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Игуэй, Ла-Альтаграсия, Доминиканская Республика<br>             Уверенность геокодирования: 7/10         </small>     </div>     </div>`)[0];
+                popup_e40951fb01ec4257a24b9b7d10b10276.setContent(html_7cd6632bf99ab8fc3e3d7be5137da5aa);
+            
+        
+
+        marker_2a3e264e054d2d194bb03ca30e0288c0.bindPopup(popup_e40951fb01ec4257a24b9b7d10b10276)
+        ;
+
+        
+    
+    
+            marker_2a3e264e054d2d194bb03ca30e0288c0.bindTooltip(
+                `<div>
+                     Пунта-Кана, Доминиканская Респ.
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2a3e264e054d2d194bb03ca30e0288c0.setIcon(icon_90496df40763015a9c5ea3edbc6b8497);
+            
+    
+            var marker_a13d3f82e9965eb4cea467278aa9b645 = L.marker(
+                [19.3697772, -69.8469715],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_4f6aee531b90983e7241bc423238113b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b97f251c038c6f4b9f04b7df6a0fa8dd = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_aec91d8d29cb9c550130f95805f75195 = $(`<div id="html_aec91d8d29cb9c550130f95805f75195" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             полуостров Самана         </h4>         <p><strong>Страна:</strong>             Доминиканская Респ.         </p>         <p><strong>Регион:</strong>             Карибский регион         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Bus to Samana peninsula, Nagua - Samaná, Río Mar, Нагуа, María Trinidad Sánchez, 81503, Доминиканская Республика<br>             Уверенность геокодирования: 9/10         </small>     </div>     </div>`)[0];
+                popup_b97f251c038c6f4b9f04b7df6a0fa8dd.setContent(html_aec91d8d29cb9c550130f95805f75195);
+            
+        
+
+        marker_a13d3f82e9965eb4cea467278aa9b645.bindPopup(popup_b97f251c038c6f4b9f04b7df6a0fa8dd)
+        ;
+
+        
+    
+    
+            marker_a13d3f82e9965eb4cea467278aa9b645.bindTooltip(
+                `<div>
+                     полуостров Самана, Доминиканская Респ.
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a13d3f82e9965eb4cea467278aa9b645.setIcon(icon_4f6aee531b90983e7241bc423238113b);
+            
+    
+            var marker_4352fad5f3e30a83c2fc0dd765086fe8 = L.marker(
+                [18.3588725, -69.0081006],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_7fdec7a53f628e824bbe4680d21efe11 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7ee76c5f46b93e5c05792f5ca79490bd = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_fa598ce38a48827c2a1aa2d8c8cc2e25 = $(`<div id="html_fa598ce38a48827c2a1aa2d8c8cc2e25" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             остров Каталина         </h4>         <p><strong>Страна:</strong>             Доминиканская Респ.         </p>         <p><strong>Регион:</strong>             Карибский регион         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Каталина, Ла-Романа, La Romana, 41302, Доминиканская Республика<br>             Уверенность геокодирования: 7/10         </small>     </div>     </div>`)[0];
+                popup_7ee76c5f46b93e5c05792f5ca79490bd.setContent(html_fa598ce38a48827c2a1aa2d8c8cc2e25);
+            
+        
+
+        marker_4352fad5f3e30a83c2fc0dd765086fe8.bindPopup(popup_7ee76c5f46b93e5c05792f5ca79490bd)
+        ;
+
+        
+    
+    
+            marker_4352fad5f3e30a83c2fc0dd765086fe8.bindTooltip(
+                `<div>
+                     остров Каталина, Доминиканская Респ.
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4352fad5f3e30a83c2fc0dd765086fe8.setIcon(icon_7fdec7a53f628e824bbe4680d21efe11);
+            
+    
+            var marker_e826a70dc75cb3d31c9415acf3020024 = L.marker(
+                [35.8288284, 10.6405254],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_59951b2bbbf1062a08f4aa38a99abead = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_32682a294124675012f0ac8da47ba20f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ef8fa0c04f5d0035c4773700c899921c = $(`<div id="html_ef8fa0c04f5d0035c4773700c899921c" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Сус         </h4>         <p><strong>Страна:</strong>             Тунис         </p>         <p><strong>Регион:</strong>             Африка         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Сус, معتمدية سوسة المدينة, Тунис<br>             Уверенность геокодирования: 7/10         </small>     </div>     </div>`)[0];
+                popup_32682a294124675012f0ac8da47ba20f.setContent(html_ef8fa0c04f5d0035c4773700c899921c);
+            
+        
+
+        marker_e826a70dc75cb3d31c9415acf3020024.bindPopup(popup_32682a294124675012f0ac8da47ba20f)
+        ;
+
+        
+    
+    
+            marker_e826a70dc75cb3d31c9415acf3020024.bindTooltip(
+                `<div>
+                     Сус, Тунис
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e826a70dc75cb3d31c9415acf3020024.setIcon(icon_59951b2bbbf1062a08f4aa38a99abead);
+            
+    
+            var marker_6a6f26d1af71fd46ea8fe146493ea446 = L.marker(
+                [35.7707582, 10.8280511],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_ba2c35020e99dc5dad57bceca4aba6db = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4a07fe019cdd705d87979fe9f000553b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5bebb9dff5af54b93a9e78acf8ec6131 = $(`<div id="html_5bebb9dff5af54b93a9e78acf8ec6131" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Монастир         </h4>         <p><strong>Страна:</strong>             Тунис         </p>         <p><strong>Регион:</strong>             Африка         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Монастир, المدينة, Тунис<br>             Уверенность геокодирования: 3/10         </small>     </div>     </div>`)[0];
+                popup_4a07fe019cdd705d87979fe9f000553b.setContent(html_5bebb9dff5af54b93a9e78acf8ec6131);
+            
+        
+
+        marker_6a6f26d1af71fd46ea8fe146493ea446.bindPopup(popup_4a07fe019cdd705d87979fe9f000553b)
+        ;
+
+        
+    
+    
+            marker_6a6f26d1af71fd46ea8fe146493ea446.bindTooltip(
+                `<div>
+                     Монастир, Тунис
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6a6f26d1af71fd46ea8fe146493ea446.setIcon(icon_ba2c35020e99dc5dad57bceca4aba6db);
+            
+    
+            var marker_21e5c9e480dca654f84ee6a632a3d346 = L.marker(
+                [36.8002068, 10.1857757],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_d2ce77cadd438fc21e679868159eff1f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2cf610430b95cf54c4f7e3d6bda9b732 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c4dba903d5503eb1d2d487bc723a0f4f = $(`<div id="html_c4dba903d5503eb1d2d487bc723a0f4f" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Тунис         </h4>         <p><strong>Страна:</strong>             Тунис         </p>         <p><strong>Регион:</strong>             Африка         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Тунис<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_2cf610430b95cf54c4f7e3d6bda9b732.setContent(html_c4dba903d5503eb1d2d487bc723a0f4f);
+            
+        
+
+        marker_21e5c9e480dca654f84ee6a632a3d346.bindPopup(popup_2cf610430b95cf54c4f7e3d6bda9b732)
+        ;
+
+        
+    
+    
+            marker_21e5c9e480dca654f84ee6a632a3d346.bindTooltip(
+                `<div>
+                     Тунис, Тунис
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_21e5c9e480dca654f84ee6a632a3d346.setIcon(icon_d2ce77cadd438fc21e679868159eff1f);
+            
+    
+            var marker_1707b3e62d5a4d6603a6b618bcd5db4c = L.marker(
+                [51.5074456, -0.1277653],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_856ad1d2620906dfe8250de6501f1780 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_81ecbdcac4cafd8c9faba69697003e0a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_b5befec78394cd286c38654d0d556034 = $(`<div id="html_b5befec78394cd286c38654d0d556034" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Лондон         </h4>         <p><strong>Страна:</strong>             Великобритания         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Большой Лондон, Англия, Соединённое Королевство<br>             Уверенность геокодирования: 1/10         </small>     </div>     </div>`)[0];
+                popup_81ecbdcac4cafd8c9faba69697003e0a.setContent(html_b5befec78394cd286c38654d0d556034);
+            
+        
+
+        marker_1707b3e62d5a4d6603a6b618bcd5db4c.bindPopup(popup_81ecbdcac4cafd8c9faba69697003e0a)
+        ;
+
+        
+    
+    
+            marker_1707b3e62d5a4d6603a6b618bcd5db4c.bindTooltip(
+                `<div>
+                     Лондон, Великобритания
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1707b3e62d5a4d6603a6b618bcd5db4c.setIcon(icon_856ad1d2620906dfe8250de6501f1780);
+            
+    
+            var marker_d68964c6e88e54fbbf14b8eff51bbcd8 = L.marker(
+                [51.2070749, 0.7210362],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_d1eb798c3704393fe7cf4829231f5f9d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f84d8a5882c0e12e68e92a62b428ee5e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1cfd0b3612351842790daeeecb60552b = $(`<div id="html_1cfd0b3612351842790daeeecb60552b" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Кент         </h4>         <p><strong>Страна:</strong>             Великобритания         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Kent, Англия, Соединённое Королевство<br>             Уверенность геокодирования: 1/10         </small>     </div>     </div>`)[0];
+                popup_f84d8a5882c0e12e68e92a62b428ee5e.setContent(html_1cfd0b3612351842790daeeecb60552b);
+            
+        
+
+        marker_d68964c6e88e54fbbf14b8eff51bbcd8.bindPopup(popup_f84d8a5882c0e12e68e92a62b428ee5e)
+        ;
+
+        
+    
+    
+            marker_d68964c6e88e54fbbf14b8eff51bbcd8.bindTooltip(
+                `<div>
+                     Кент, Великобритания
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d68964c6e88e54fbbf14b8eff51bbcd8.setIcon(icon_d1eb798c3704393fe7cf4829231f5f9d);
+            
+    
+            var marker_ac7a8b7b844cfb3cb76e6ef6344675d3 = L.marker(
+                [41.3825802, 2.177073],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_61921ef4e80379f7ec8fd3cd3281850a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a321fbf15731be1c4fb51f877f3728b4 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2fd39997c43b88dc5dc8de886b2786a4 = $(`<div id="html_2fd39997c43b88dc5dc8de886b2786a4" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Барселона         </h4>         <p><strong>Страна:</strong>             Испания         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Барселона, Каталония, Испания<br>             Уверенность геокодирования: 5/10         </small>     </div>     </div>`)[0];
+                popup_a321fbf15731be1c4fb51f877f3728b4.setContent(html_2fd39997c43b88dc5dc8de886b2786a4);
+            
+        
+
+        marker_ac7a8b7b844cfb3cb76e6ef6344675d3.bindPopup(popup_a321fbf15731be1c4fb51f877f3728b4)
+        ;
+
+        
+    
+    
+            marker_ac7a8b7b844cfb3cb76e6ef6344675d3.bindTooltip(
+                `<div>
+                     Барселона, Испания
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ac7a8b7b844cfb3cb76e6ef6344675d3.setIcon(icon_61921ef4e80379f7ec8fd3cd3281850a);
+            
+    
+            var marker_6b384ea22200edba57b965057f8a7353 = L.marker(
+                [37.7890371, -0.7528137],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_45bfa92ad674f9149d6b76d838871002 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3c7de4d8ddeaee18d883e0c6a245ff86 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_966dddee49d9ea0d60667dbe680db34d = $(`<div id="html_966dddee49d9ea0d60667dbe680db34d" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Ла-Манга         </h4>         <p><strong>Страна:</strong>             Испания         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: 30380 San Javier, Испания<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_3c7de4d8ddeaee18d883e0c6a245ff86.setContent(html_966dddee49d9ea0d60667dbe680db34d);
+            
+        
+
+        marker_6b384ea22200edba57b965057f8a7353.bindPopup(popup_3c7de4d8ddeaee18d883e0c6a245ff86)
+        ;
+
+        
+    
+    
+            marker_6b384ea22200edba57b965057f8a7353.bindTooltip(
+                `<div>
+                     Ла-Манга, Испания
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6b384ea22200edba57b965057f8a7353.setIcon(icon_45bfa92ad674f9149d6b76d838871002);
+            
+    
+            var marker_6de3a20578ecde2717f4d3fb419abd82 = L.marker(
+                [42.6977028, 23.3217359],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_74e3d4642aa11b7a4a1c365dc0417837 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c036407695b2fb5a9f3fe53568b0d104 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4997dbdcc74697a04c808c2afa839439 = $(`<div id="html_4997dbdcc74697a04c808c2afa839439" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             София         </h4>         <p><strong>Страна:</strong>             Болгария         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: София, Средец, Болгария<br>             Уверенность геокодирования: 3/10         </small>     </div>     </div>`)[0];
+                popup_c036407695b2fb5a9f3fe53568b0d104.setContent(html_4997dbdcc74697a04c808c2afa839439);
+            
+        
+
+        marker_6de3a20578ecde2717f4d3fb419abd82.bindPopup(popup_c036407695b2fb5a9f3fe53568b0d104)
+        ;
+
+        
+    
+    
+            marker_6de3a20578ecde2717f4d3fb419abd82.bindTooltip(
+                `<div>
+                     София, Болгария
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6de3a20578ecde2717f4d3fb419abd82.setIcon(icon_74e3d4642aa11b7a4a1c365dc0417837);
+            
+    
+            var marker_98476203da918189c008b077f2bf2de8 = L.marker(
+                [42.1418541, 24.7499297],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_05be950ad5990a046e8994b507fd6352 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4f4d6894d87993279f40b82408ca7d3c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_cac693bf1a3cf4998a8d3ed11ed321b9 = $(`<div id="html_cac693bf1a3cf4998a8d3ed11ed321b9" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Пловдив         </h4>         <p><strong>Страна:</strong>             Болгария         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Пловдив, Болгария<br>             Уверенность геокодирования: 3/10         </small>     </div>     </div>`)[0];
+                popup_4f4d6894d87993279f40b82408ca7d3c.setContent(html_cac693bf1a3cf4998a8d3ed11ed321b9);
+            
+        
+
+        marker_98476203da918189c008b077f2bf2de8.bindPopup(popup_4f4d6894d87993279f40b82408ca7d3c)
+        ;
+
+        
+    
+    
+            marker_98476203da918189c008b077f2bf2de8.bindTooltip(
+                `<div>
+                     Пловдив, Болгария
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_98476203da918189c008b077f2bf2de8.setIcon(icon_05be950ad5990a046e8994b507fd6352);
+            
+    
+            var marker_04b14a02c45492e7b8ccf91d2660e986 = L.marker(
+                [47.4813896, 19.1457723],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_eaa077c9208f686ca0c2f02526328b59 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e0417b224e2741d7276a49a810cfce0b = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_050ad0b5167325d8ec181f5450cb7098 = $(`<div id="html_050ad0b5167325d8ec181f5450cb7098" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Будапешт         </h4>         <p><strong>Страна:</strong>             Венгрия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Будапешт, Венгрия<br>             Уверенность геокодирования: 3/10         </small>     </div>     </div>`)[0];
+                popup_e0417b224e2741d7276a49a810cfce0b.setContent(html_050ad0b5167325d8ec181f5450cb7098);
+            
+        
+
+        marker_04b14a02c45492e7b8ccf91d2660e986.bindPopup(popup_e0417b224e2741d7276a49a810cfce0b)
+        ;
+
+        
+    
+    
+            marker_04b14a02c45492e7b8ccf91d2660e986.bindTooltip(
+                `<div>
+                     Будапешт, Венгрия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_04b14a02c45492e7b8ccf91d2660e986.setIcon(icon_eaa077c9208f686ca0c2f02526328b59);
+            
+    
+            var marker_f7c62b35ab849bc6ed1091b790f3dd25 = L.marker(
+                [46.9071694, 18.0541598],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_837ee8265037aa451f3c9256c53f7695 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8034c18745dbf05d498247b35eb94ad0 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_31124fdf1cf0def255d51cd3f601fe2a = $(`<div id="html_31124fdf1cf0def255d51cd3f601fe2a" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Шиофок         </h4>         <p><strong>Страна:</strong>             Венгрия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Шиофок, медье Шомодь, Венгрия<br>             Уверенность геокодирования: 5/10         </small>     </div>     </div>`)[0];
+                popup_8034c18745dbf05d498247b35eb94ad0.setContent(html_31124fdf1cf0def255d51cd3f601fe2a);
+            
+        
+
+        marker_f7c62b35ab849bc6ed1091b790f3dd25.bindPopup(popup_8034c18745dbf05d498247b35eb94ad0)
+        ;
+
+        
+    
+    
+            marker_f7c62b35ab849bc6ed1091b790f3dd25.bindTooltip(
+                `<div>
+                     Шиофок, Венгрия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f7c62b35ab849bc6ed1091b790f3dd25.setIcon(icon_837ee8265037aa451f3c9256c53f7695);
+            
+    
+            var marker_1c26edad5356dac3cda60ede6818b746 = L.marker(
+                [60.1666204, 24.9435408],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_7c7a6b704e31c4f08008b8bb9cbdaddc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9bb3fbe1582446568f46d8cb48d824b8 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_73fbcff45efcf5584b6692f0b67ddbe0 = $(`<div id="html_73fbcff45efcf5584b6692f0b67ddbe0" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Хельсинки         </h4>         <p><strong>Страна:</strong>             Финляндия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Хельсинки, Уусимаа, Финляндия<br>             Уверенность геокодирования: 3/10         </small>     </div>     </div>`)[0];
+                popup_9bb3fbe1582446568f46d8cb48d824b8.setContent(html_73fbcff45efcf5584b6692f0b67ddbe0);
+            
+        
+
+        marker_1c26edad5356dac3cda60ede6818b746.bindPopup(popup_9bb3fbe1582446568f46d8cb48d824b8)
+        ;
+
+        
+    
+    
+            marker_1c26edad5356dac3cda60ede6818b746.bindTooltip(
+                `<div>
+                     Хельсинки, Финляндия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1c26edad5356dac3cda60ede6818b746.setIcon(icon_7c7a6b704e31c4f08008b8bb9cbdaddc);
+            
+    
+            var marker_3b1102d9918b862429bf7abdff2e5e36 = L.marker(
+                [60.4515932, 22.2669991],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_780190218072a0ebaf12c4277d8e56c3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_06ec027a42a33f645146213c49f45833 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_537aa0f8c4ab03310cecd4759295f554 = $(`<div id="html_537aa0f8c4ab03310cecd4759295f554" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Турку         </h4>         <p><strong>Страна:</strong>             Финляндия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Турку, Варсинайс-Суоми, Финляндия<br>             Уверенность геокодирования: 3/10         </small>     </div>     </div>`)[0];
+                popup_06ec027a42a33f645146213c49f45833.setContent(html_537aa0f8c4ab03310cecd4759295f554);
+            
+        
+
+        marker_3b1102d9918b862429bf7abdff2e5e36.bindPopup(popup_06ec027a42a33f645146213c49f45833)
+        ;
+
+        
+    
+    
+            marker_3b1102d9918b862429bf7abdff2e5e36.bindTooltip(
+                `<div>
+                     Турку, Финляндия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3b1102d9918b862429bf7abdff2e5e36.setIcon(icon_780190218072a0ebaf12c4277d8e56c3);
+            
+    
+            var marker_319169498e380bb163703175e49f30fd = L.marker(
+                [10.46114, -61.25702],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_d409571dc02018f92f1e15f0fda84ad1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b38cebbe6b81174ddc80704d0d4d5961 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_bc3c77752d5810fc5a48a198dce29874 = $(`<div id="html_bc3c77752d5810fc5a48a198dce29874" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             остров Тринидад         </h4>         <p><strong>Страна:</strong>             Тринидад и Тобаго         </p>         <p><strong>Регион:</strong>             Карибский регион         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Trinidad, Тринидад и Тобаго<br>             Уверенность геокодирования: 9/10         </small>     </div>     </div>`)[0];
+                popup_b38cebbe6b81174ddc80704d0d4d5961.setContent(html_bc3c77752d5810fc5a48a198dce29874);
+            
+        
+
+        marker_319169498e380bb163703175e49f30fd.bindPopup(popup_b38cebbe6b81174ddc80704d0d4d5961)
+        ;
+
+        
+    
+    
+            marker_319169498e380bb163703175e49f30fd.bindTooltip(
+                `<div>
+                     остров Тринидад, Тринидад и Тобаго
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_319169498e380bb163703175e49f30fd.setIcon(icon_d409571dc02018f92f1e15f0fda84ad1);
+            
+    
+            var marker_b85ad1b36910860a9d372b1ad0850a84 = L.marker(
+                [11.3008042, -60.5013471],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_7e5b1cbd16869c36f51c9615b20639ef = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c0706287d5af1fc3af06adcd25fe3aff = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_5bdfcbeb38e36ccefc124242f58b3fe6 = $(`<div id="html_5bdfcbeb38e36ccefc124242f58b3fe6" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             остров Тобаго         </h4>         <p><strong>Страна:</strong>             Тринидад и Тобаго         </p>         <p><strong>Регион:</strong>             Карибский регион         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Little Tobago, Тринидад и Тобаго<br>             Уверенность геокодирования: 8/10         </small>     </div>     </div>`)[0];
+                popup_c0706287d5af1fc3af06adcd25fe3aff.setContent(html_5bdfcbeb38e36ccefc124242f58b3fe6);
+            
+        
+
+        marker_b85ad1b36910860a9d372b1ad0850a84.bindPopup(popup_c0706287d5af1fc3af06adcd25fe3aff)
+        ;
+
+        
+    
+    
+            marker_b85ad1b36910860a9d372b1ad0850a84.bindTooltip(
+                `<div>
+                     остров Тобаго, Тринидад и Тобаго
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b85ad1b36910860a9d372b1ad0850a84.setIcon(icon_7e5b1cbd16869c36f51c9615b20639ef);
+            
+    
+            var marker_3d44a72f1cbb5d7c17e6088edd5c880d = L.marker(
+                [44.7705724, 34.2293563],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_0164268b3efe342fb28790954a69b690 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_23360688842463e4ead04e268ef10126 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_855397ad3aa76cd3a8aa199e164fc600 = $(`<div id="html_855397ad3aa76cd3a8aa199e164fc600" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Севастополь         </h4>         <p><strong>Страна:</strong>             Крым         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Автономная Республика Крым, Украина<br>             Уверенность геокодирования: 1/10         </small>     </div>     </div>`)[0];
+                popup_23360688842463e4ead04e268ef10126.setContent(html_855397ad3aa76cd3a8aa199e164fc600);
+            
+        
+
+        marker_3d44a72f1cbb5d7c17e6088edd5c880d.bindPopup(popup_23360688842463e4ead04e268ef10126)
+        ;
+
+        
+    
+    
+            marker_3d44a72f1cbb5d7c17e6088edd5c880d.bindTooltip(
+                `<div>
+                     Севастополь, Крым
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3d44a72f1cbb5d7c17e6088edd5c880d.setIcon(icon_0164268b3efe342fb28790954a69b690);
+            
+    
+            var marker_50c2a52e8e97fe70ce9a87d31b34feb6 = L.marker(
+                [45.1996929, 33.3691291],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_e8e710a5e01e4c780a3c9096c54da1f8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e925a2c8817b9476d80712585340e4b3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_662d4950eec1f1cf149ab8ef187c4e19 = $(`<div id="html_662d4950eec1f1cf149ab8ef187c4e19" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Евпатория         </h4>         <p><strong>Страна:</strong>             Крым         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Евпатория, Евпаторийский район, Украина<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_e925a2c8817b9476d80712585340e4b3.setContent(html_662d4950eec1f1cf149ab8ef187c4e19);
+            
+        
+
+        marker_50c2a52e8e97fe70ce9a87d31b34feb6.bindPopup(popup_e925a2c8817b9476d80712585340e4b3)
+        ;
+
+        
+    
+    
+            marker_50c2a52e8e97fe70ce9a87d31b34feb6.bindTooltip(
+                `<div>
+                     Евпатория, Крым
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_50c2a52e8e97fe70ce9a87d31b34feb6.setIcon(icon_e8e710a5e01e4c780a3c9096c54da1f8);
+            
+    
+            var marker_334320ca8324b9c4149c02b7a9bbff15 = L.marker(
+                [45.1319466, 33.6001281],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_1faa2d94d789e02d781576065a5280dd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2a9f3f4a72458f896ca1bcd2bc04b4b8 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_18c0dafaa24bd0b3d7ceb5d6dd67592c = $(`<div id="html_18c0dafaa24bd0b3d7ceb5d6dd67592c" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Саки         </h4>         <p><strong>Страна:</strong>             Крым         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Саки, Евпаторийский район, Украина<br>             Уверенность геокодирования: 7/10         </small>     </div>     </div>`)[0];
+                popup_2a9f3f4a72458f896ca1bcd2bc04b4b8.setContent(html_18c0dafaa24bd0b3d7ceb5d6dd67592c);
+            
+        
+
+        marker_334320ca8324b9c4149c02b7a9bbff15.bindPopup(popup_2a9f3f4a72458f896ca1bcd2bc04b4b8)
+        ;
+
+        
+    
+    
+            marker_334320ca8324b9c4149c02b7a9bbff15.bindTooltip(
+                `<div>
+                     Саки, Крым
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_334320ca8324b9c4149c02b7a9bbff15.setIcon(icon_1faa2d94d789e02d781576065a5280dd);
+            
+    
+            var marker_fec7cea4e9bb74fbf126834b929e95fb = L.marker(
+                [45.9570132, 33.8168805],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_d5837aa1ee4db3d98536b5eedfeee113 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_948d93767a05f016eab167fb883efab3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_1cefccd97f64b7a6e50e5c3fcc568c06 = $(`<div id="html_1cefccd97f64b7a6e50e5c3fcc568c06" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Красноперекопск         </h4>         <p><strong>Страна:</strong>             Крым         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Красноперекопск, Перекопский район, Украина<br>             Уверенность геокодирования: 7/10         </small>     </div>     </div>`)[0];
+                popup_948d93767a05f016eab167fb883efab3.setContent(html_1cefccd97f64b7a6e50e5c3fcc568c06);
+            
+        
+
+        marker_fec7cea4e9bb74fbf126834b929e95fb.bindPopup(popup_948d93767a05f016eab167fb883efab3)
+        ;
+
+        
+    
+    
+            marker_fec7cea4e9bb74fbf126834b929e95fb.bindTooltip(
+                `<div>
+                     Красноперекопск, Крым
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fec7cea4e9bb74fbf126834b929e95fb.setIcon(icon_d5837aa1ee4db3d98536b5eedfeee113);
+            
+    
+            var marker_f76a29a4afefc6ca7fe98eee3bb76939 = L.marker(
+                [45.0, 34.0],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_c88225c1630343089cc025b57b292e07 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0d45b8c37b6e8c83cd6ee4b1ff5cf72a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_769b961f4b0eacb7cc8643857c11ab50 = $(`<div id="html_769b961f4b0eacb7cc8643857c11ab50" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Песчаное         </h4>         <p><strong>Страна:</strong>             Крым         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Автономная Республика Крым, Украина<br>             Уверенность геокодирования: 1/10         </small>     </div>     </div>`)[0];
+                popup_0d45b8c37b6e8c83cd6ee4b1ff5cf72a.setContent(html_769b961f4b0eacb7cc8643857c11ab50);
+            
+        
+
+        marker_f76a29a4afefc6ca7fe98eee3bb76939.bindPopup(popup_0d45b8c37b6e8c83cd6ee4b1ff5cf72a)
+        ;
+
+        
+    
+    
+            marker_f76a29a4afefc6ca7fe98eee3bb76939.bindTooltip(
+                `<div>
+                     Песчаное, Крым
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f76a29a4afefc6ca7fe98eee3bb76939.setIcon(icon_c88225c1630343089cc025b57b292e07);
+            
+    
+            var marker_704199db20fda5eb5832589d19778f2e = L.marker(
+                [45.4641943, 9.1896346],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_d8f474e17c4940ad37a1c9d84743cbde = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cc156fb34ca223c7bc7042ad271272b7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ae529ff147b0efa429b82cbb1b955980 = $(`<div id="html_ae529ff147b0efa429b82cbb1b955980" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Милан         </h4>         <p><strong>Страна:</strong>             Италия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Милан, Италия<br>             Уверенность геокодирования: 5/10         </small>     </div>     </div>`)[0];
+                popup_cc156fb34ca223c7bc7042ad271272b7.setContent(html_ae529ff147b0efa429b82cbb1b955980);
+            
+        
+
+        marker_704199db20fda5eb5832589d19778f2e.bindPopup(popup_cc156fb34ca223c7bc7042ad271272b7)
+        ;
+
+        
+    
+    
+            marker_704199db20fda5eb5832589d19778f2e.bindTooltip(
+                `<div>
+                     Милан, Италия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_704199db20fda5eb5832589d19778f2e.setIcon(icon_d8f474e17c4940ad37a1c9d84743cbde);
+            
+    
+            var marker_c39f51dda2042cc0b6d4fcd2c13a600a = L.marker(
+                [49.6112768, 6.129799],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_180aa64ba12f9fa688d5cb89410d6052 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a52bfd06c6cc272cb1c48875ded1dd3a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_7f7d4d0961f936c1efe4781678bb5593 = $(`<div id="html_7f7d4d0961f936c1efe4781678bb5593" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Люксембург         </h4>         <p><strong>Страна:</strong>             Люксембург         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Люксембург, Canton Luxembourg<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_a52bfd06c6cc272cb1c48875ded1dd3a.setContent(html_7f7d4d0961f936c1efe4781678bb5593);
+            
+        
+
+        marker_c39f51dda2042cc0b6d4fcd2c13a600a.bindPopup(popup_a52bfd06c6cc272cb1c48875ded1dd3a)
+        ;
+
+        
+    
+    
+            marker_c39f51dda2042cc0b6d4fcd2c13a600a.bindTooltip(
+                `<div>
+                     Люксембург, Люксембург
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c39f51dda2042cc0b6d4fcd2c13a600a.setIcon(icon_180aa64ba12f9fa688d5cb89410d6052);
+            
+    
+            var marker_09f4df81d498f75048c4edf4293899b5 = L.marker(
+                [47.1392862, 9.5227962],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_ce48bb290c62f3ed5f43fc8966d0d09d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_520dc13970f88e3aa8cd72c0cd0327b4 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_111a8198eb16ff7cc5ade674a98a2d90 = $(`<div id="html_111a8198eb16ff7cc5ade674a98a2d90" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Вадуц         </h4>         <p><strong>Страна:</strong>             Лихтенштейн         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: 9490 Вадуц, Лихтенштейн<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_520dc13970f88e3aa8cd72c0cd0327b4.setContent(html_111a8198eb16ff7cc5ade674a98a2d90);
+            
+        
+
+        marker_09f4df81d498f75048c4edf4293899b5.bindPopup(popup_520dc13970f88e3aa8cd72c0cd0327b4)
+        ;
+
+        
+    
+    
+            marker_09f4df81d498f75048c4edf4293899b5.bindTooltip(
+                `<div>
+                     Вадуц, Лихтенштейн
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_09f4df81d498f75048c4edf4293899b5.setIcon(icon_ce48bb290c62f3ed5f43fc8966d0d09d);
+            
+    
+            var marker_ac94cf9f8367e6a9b97671b2ae1ce761 = L.marker(
+                [35.3084952, 24.4633423],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_c46d9ae3dc48eb47a1d98f518d97e03d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a8646ae4e79bd2b256a02b9635d21c70 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_6552cbebb1765fd924ff54fdc94c798b = $(`<div id="html_6552cbebb1765fd924ff54fdc94c798b" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Крит         </h4>         <p><strong>Страна:</strong>             Греция         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Крит, Греция<br>             Уверенность геокодирования: 1/10         </small>     </div>     </div>`)[0];
+                popup_a8646ae4e79bd2b256a02b9635d21c70.setContent(html_6552cbebb1765fd924ff54fdc94c798b);
+            
+        
+
+        marker_ac94cf9f8367e6a9b97671b2ae1ce761.bindPopup(popup_a8646ae4e79bd2b256a02b9635d21c70)
+        ;
+
+        
+    
+    
+            marker_ac94cf9f8367e6a9b97671b2ae1ce761.bindTooltip(
+                `<div>
+                     Крит, Греция
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ac94cf9f8367e6a9b97671b2ae1ce761.setIcon(icon_c46d9ae3dc48eb47a1d98f518d97e03d);
+            
+    
+            var marker_b56ca21a4b9bfb47a08e0a12794d8393 = L.marker(
+                [34.9893216, 33.9962036],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_f0bdd37acfe1bdeab4769c6829a937e2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e26f87803106e548b63ba55bf02c9644 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_96822860770d5f71e5f10b149d160c3e = $(`<div id="html_96822860770d5f71e5f10b149d160c3e" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Айя-Напа         </h4>         <p><strong>Страна:</strong>             Кипр         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: 5330 Айя-Напа, Кипр<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_e26f87803106e548b63ba55bf02c9644.setContent(html_96822860770d5f71e5f10b149d160c3e);
+            
+        
+
+        marker_b56ca21a4b9bfb47a08e0a12794d8393.bindPopup(popup_e26f87803106e548b63ba55bf02c9644)
+        ;
+
+        
+    
+    
+            marker_b56ca21a4b9bfb47a08e0a12794d8393.bindTooltip(
+                `<div>
+                     Айя-Напа, Кипр
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b56ca21a4b9bfb47a08e0a12794d8393.setIcon(icon_f0bdd37acfe1bdeab4769c6829a937e2);
+            
+    
+            var marker_4671e3d07602f970d2cd6a07e23d6a65 = L.marker(
+                [52.2319581, 21.0067249],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_1480fb61e3388cc5e2bbee943917e988 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_33ad8cc8297c45a35f2a11df06a1c2e7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2c3a3f423f99788789f075eef229113e = $(`<div id="html_2c3a3f423f99788789f075eef229113e" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Варшава         </h4>         <p><strong>Страна:</strong>             Польша         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Варшава, Мазовецкое воеводство, Польша<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_33ad8cc8297c45a35f2a11df06a1c2e7.setContent(html_2c3a3f423f99788789f075eef229113e);
+            
+        
+
+        marker_4671e3d07602f970d2cd6a07e23d6a65.bindPopup(popup_33ad8cc8297c45a35f2a11df06a1c2e7)
+        ;
+
+        
+    
+    
+            marker_4671e3d07602f970d2cd6a07e23d6a65.bindTooltip(
+                `<div>
+                     Варшава, Польша
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4671e3d07602f970d2cd6a07e23d6a65.setIcon(icon_1480fb61e3388cc5e2bbee943917e988);
+            
+    
+            var marker_02a2a8f90b3239b2cc70d337b50cafa2 = L.marker(
+                [50.0874654, 14.4212535],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_71df7194788657008feb3f0c1e407fed = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c6b693d774a1d6eef5c6cc364f5d98da = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_22eae2094641a8ff928e8431eee101d8 = $(`<div id="html_22eae2094641a8ff928e8431eee101d8" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Прага         </h4>         <p><strong>Страна:</strong>             Чехия         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Прага, Чехия<br>             Уверенность геокодирования: 3/10         </small>     </div>     </div>`)[0];
+                popup_c6b693d774a1d6eef5c6cc364f5d98da.setContent(html_22eae2094641a8ff928e8431eee101d8);
+            
+        
+
+        marker_02a2a8f90b3239b2cc70d337b50cafa2.bindPopup(popup_c6b693d774a1d6eef5c6cc364f5d98da)
+        ;
+
+        
+    
+    
+            marker_02a2a8f90b3239b2cc70d337b50cafa2.bindTooltip(
+                `<div>
+                     Прага, Чехия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_02a2a8f90b3239b2cc70d337b50cafa2.setIcon(icon_71df7194788657008feb3f0c1e407fed);
+            
+    
+            var marker_cdc4ee59f5c539a0d4c213e2bb9c0f1b = L.marker(
+                [59.3251172, 18.0710935],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_a64fa7f8d33f886a153ca1b62b3756ee = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b7bbd7a629db3fe43cb4eac2d8a9394d = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_30d743164f4d8b92dd3b0d25c73a440d = $(`<div id="html_30d743164f4d8b92dd3b0d25c73a440d" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Стокгольм         </h4>         <p><strong>Страна:</strong>             Швеция         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Стокгольм, Швеция<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_b7bbd7a629db3fe43cb4eac2d8a9394d.setContent(html_30d743164f4d8b92dd3b0d25c73a440d);
+            
+        
+
+        marker_cdc4ee59f5c539a0d4c213e2bb9c0f1b.bindPopup(popup_b7bbd7a629db3fe43cb4eac2d8a9394d)
+        ;
+
+        
+    
+    
+            marker_cdc4ee59f5c539a0d4c213e2bb9c0f1b.bindTooltip(
+                `<div>
+                     Стокгольм, Швеция
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cdc4ee59f5c539a0d4c213e2bb9c0f1b.setIcon(icon_a64fa7f8d33f886a153ca1b62b3756ee);
+            
+    
+            var marker_3f151adbf2e62315fec395621803e6fc = L.marker(
+                [53.9024716, 27.5618225],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_d17075362346364512f52bc97a414ba7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8331940c679f9780dae5312b91aee16a = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_78ce5256e65acd951131599817f3c5f3 = $(`<div id="html_78ce5256e65acd951131599817f3c5f3" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Минск         </h4>         <p><strong>Страна:</strong>             Беларусь         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Минск, Беларусь<br>             Уверенность геокодирования: 3/10         </small>     </div>     </div>`)[0];
+                popup_8331940c679f9780dae5312b91aee16a.setContent(html_78ce5256e65acd951131599817f3c5f3);
+            
+        
+
+        marker_3f151adbf2e62315fec395621803e6fc.bindPopup(popup_8331940c679f9780dae5312b91aee16a)
+        ;
+
+        
+    
+    
+            marker_3f151adbf2e62315fec395621803e6fc.bindTooltip(
+                `<div>
+                     Минск, Беларусь
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3f151adbf2e62315fec395621803e6fc.setIcon(icon_d17075362346364512f52bc97a414ba7);
+            
+    
+            var marker_9b2291fe46c8351aa1e1adeeeb9a877d = L.marker(
+                [40.1777112, 44.5126233],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_5a21819b1441f474becbfb83bf32bb7b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0081dc84f93d5488d5e01091e221b1dc = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4073261f4a66465123c7739e0cd862d9 = $(`<div id="html_4073261f4a66465123c7739e0cd862d9" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Ереван         </h4>         <p><strong>Страна:</strong>             Армения         </p>         <p><strong>Регион:</strong>             Азия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Ереван, Армения<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_0081dc84f93d5488d5e01091e221b1dc.setContent(html_4073261f4a66465123c7739e0cd862d9);
+            
+        
+
+        marker_9b2291fe46c8351aa1e1adeeeb9a877d.bindPopup(popup_0081dc84f93d5488d5e01091e221b1dc)
+        ;
+
+        
+    
+    
+            marker_9b2291fe46c8351aa1e1adeeeb9a877d.bindTooltip(
+                `<div>
+                     Ереван, Армения
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9b2291fe46c8351aa1e1adeeeb9a877d.setIcon(icon_5a21819b1441f474becbfb83bf32bb7b);
+            
+    
+            var marker_ca60f5975103c3ce856a1c7423b369b7 = L.marker(
+                [50.4500336, 30.5241361],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_0d5403a8a8053c25f988b8041c165a2f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f2ff55a0d5ae36bcce54c5904685a66f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_bb51fe9a26daecf70a04911878203a9d = $(`<div id="html_bb51fe9a26daecf70a04911878203a9d" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Киев         </h4>         <p><strong>Страна:</strong>             Украина         </p>         <p><strong>Регион:</strong>             Европа         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Киев, Украина<br>             Уверенность геокодирования: 2/10         </small>     </div>     </div>`)[0];
+                popup_f2ff55a0d5ae36bcce54c5904685a66f.setContent(html_bb51fe9a26daecf70a04911878203a9d);
+            
+        
+
+        marker_ca60f5975103c3ce856a1c7423b369b7.bindPopup(popup_f2ff55a0d5ae36bcce54c5904685a66f)
+        ;
+
+        
+    
+    
+            marker_ca60f5975103c3ce856a1c7423b369b7.bindTooltip(
+                `<div>
+                     Киев, Украина
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ca60f5975103c3ce856a1c7423b369b7.setIcon(icon_0d5403a8a8053c25f988b8041c165a2f);
+            
+    
+            var marker_6e769e84fc9d7057e2654846d1cd16d4 = L.marker(
+                [25.2647227, 55.2924146],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_cecf0cc75af996d2622cc01fc04caffe = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0914cf2e48534e8509edb6a574c79437 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_02188274e0ec4738ee947c24bdb3db19 = $(`<div id="html_02188274e0ec4738ee947c24bdb3db19" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Дубай         </h4>         <p><strong>Страна:</strong>             ОАЭ         </p>         <p><strong>Регион:</strong>             Азия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Дубай, Объединённые Арабские Эмираты<br>             Уверенность геокодирования: 3/10         </small>     </div>     </div>`)[0];
+                popup_0914cf2e48534e8509edb6a574c79437.setContent(html_02188274e0ec4738ee947c24bdb3db19);
+            
+        
+
+        marker_6e769e84fc9d7057e2654846d1cd16d4.bindPopup(popup_0914cf2e48534e8509edb6a574c79437)
+        ;
+
+        
+    
+    
+            marker_6e769e84fc9d7057e2654846d1cd16d4.bindTooltip(
+                `<div>
+                     Дубай, ОАЭ
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6e769e84fc9d7057e2654846d1cd16d4.setIcon(icon_cecf0cc75af996d2622cc01fc04caffe);
+            
+    
+            var marker_f5f8e1a35e021fdbdf4d07b52fe86669 = L.marker(
+                [1.2899175, 103.8519072],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_d4cb063e04f3c39c7ae42b7258bb399b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5c04db162707bd9b616dffee3cfefb6e = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0b269649285e297b59e6cff0627a0fa5 = $(`<div id="html_0b269649285e297b59e6cff0627a0fa5" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Сингапур         </h4>         <p><strong>Страна:</strong>             Сингапур         </p>         <p><strong>Регион:</strong>             Азия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Сингапур<br>             Уверенность геокодирования: 1/10         </small>     </div>     </div>`)[0];
+                popup_5c04db162707bd9b616dffee3cfefb6e.setContent(html_0b269649285e297b59e6cff0627a0fa5);
+            
+        
+
+        marker_f5f8e1a35e021fdbdf4d07b52fe86669.bindPopup(popup_5c04db162707bd9b616dffee3cfefb6e)
+        ;
+
+        
+    
+    
+            marker_f5f8e1a35e021fdbdf4d07b52fe86669.bindTooltip(
+                `<div>
+                     Сингапур, Сингапур
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f5f8e1a35e021fdbdf4d07b52fe86669.setIcon(icon_d4cb063e04f3c39c7ae42b7258bb399b);
+            
+    
+            var marker_672dc736281826b7cd5ffa730e2d3a4e = L.marker(
+                [-27.5973002, -48.5496098],
+                {
+}
+            ).addTo(marker_cluster_43a9bceb7071b07c5ddad88fd2900529);
+        
+    
+            var icon_1369735377f4e41cb33d42ccab37c64a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c2fa5b535f4253d1222bb58f15224fff = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_263ac310f90fafd9c865ed6dbd1e5722 = $(`<div id="html_263ac310f90fafd9c865ed6dbd1e5722" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Флорианополис         </h4>         <p><strong>Страна:</strong>             Бразилия         </p>         <p><strong>Регион:</strong>             Южная Америка         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Флорианополис, Санта-Катарина, Бразилия<br>             Уверенность геокодирования: 2/10         </small>     </div>     </div>`)[0];
+                popup_c2fa5b535f4253d1222bb58f15224fff.setContent(html_263ac310f90fafd9c865ed6dbd1e5722);
+            
+        
+
+        marker_672dc736281826b7cd5ffa730e2d3a4e.bindPopup(popup_c2fa5b535f4253d1222bb58f15224fff)
+        ;
+
+        
+    
+    
+            marker_672dc736281826b7cd5ffa730e2d3a4e.bindTooltip(
+                `<div>
+                     Флорианополис, Бразилия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_672dc736281826b7cd5ffa730e2d3a4e.setIcon(icon_1369735377f4e41cb33d42ccab37c64a);
+            
+    
+            marker_cluster_43a9bceb7071b07c5ddad88fd2900529.addTo(feature_group_fc82fabd08f915e6e2268281ac067905);
+        
+    
+            feature_group_fc82fabd08f915e6e2268281ac067905.addTo(map_ef3bc0326203a35bb35e0c9e51bd4f89);
+        
+    
+            var feature_group_9e148a3c9487ed0715468138fd1e0923 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_18b9414b69397a51dca439a8b83756c3 = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_ea9bbd95c543019d32e51e864a0eb9d6 = L.marker(
+                [59.9606739, 30.1586551],
+                {
+}
+            ).addTo(marker_cluster_18b9414b69397a51dca439a8b83756c3);
+        
+    
+            var icon_c77fd7a1d66333f7c5bee37fc66ae54e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a809374f41ff3c57704bc698d5751687 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_51f67635daf191cabbface1cbe0bee8e = $(`<div id="html_51f67635daf191cabbface1cbe0bee8e" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Санкт-Петербург         </h4>         <p><strong>Страна:</strong>             Россия         </p>         <p><strong>Регион:</strong>             Россия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Санкт-Петербург, Россия<br>             Уверенность геокодирования: 1/10         </small>     </div>     </div>`)[0];
+                popup_a809374f41ff3c57704bc698d5751687.setContent(html_51f67635daf191cabbface1cbe0bee8e);
+            
+        
+
+        marker_ea9bbd95c543019d32e51e864a0eb9d6.bindPopup(popup_a809374f41ff3c57704bc698d5751687)
+        ;
+
+        
+    
+    
+            marker_ea9bbd95c543019d32e51e864a0eb9d6.bindTooltip(
+                `<div>
+                     Санкт-Петербург, Россия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ea9bbd95c543019d32e51e864a0eb9d6.setIcon(icon_c77fd7a1d66333f7c5bee37fc66ae54e);
+            
+    
+            var marker_b94017d1893ac1a7ab406b781c2028b5 = L.marker(
+                [44.6062079, 40.104053],
+                {
+}
+            ).addTo(marker_cluster_18b9414b69397a51dca439a8b83756c3);
+        
+    
+            var icon_decfa0d30854438c6821a05d6aa1a93d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ca76fa723727e2178b583cffa552289c = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0789b5c17ebaeb9595159eafef572ff7 = $(`<div id="html_0789b5c17ebaeb9595159eafef572ff7" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Майкоп         </h4>         <p><strong>Страна:</strong>             Россия         </p>         <p><strong>Регион:</strong>             Россия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Майкоп, городской округ Майкоп, Россия<br>             Уверенность геокодирования: 7/10         </small>     </div>     </div>`)[0];
+                popup_ca76fa723727e2178b583cffa552289c.setContent(html_0789b5c17ebaeb9595159eafef572ff7);
+            
+        
+
+        marker_b94017d1893ac1a7ab406b781c2028b5.bindPopup(popup_ca76fa723727e2178b583cffa552289c)
+        ;
+
+        
+    
+    
+            marker_b94017d1893ac1a7ab406b781c2028b5.bindTooltip(
+                `<div>
+                     Майкоп, Россия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b94017d1893ac1a7ab406b781c2028b5.setIcon(icon_decfa0d30854438c6821a05d6aa1a93d);
+            
+    
+            var marker_2bbd3831c0b7243141308958179d4275 = L.marker(
+                [51.530018, 46.034683],
+                {
+}
+            ).addTo(marker_cluster_18b9414b69397a51dca439a8b83756c3);
+        
+    
+            var icon_7be3945925eb13cbba9e06d4cd9a4265 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dad523b83593e6b3df948a7811181d31 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_626ff03c23499173554b3217cb81d408 = $(`<div id="html_626ff03c23499173554b3217cb81d408" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Саратов         </h4>         <p><strong>Страна:</strong>             Россия         </p>         <p><strong>Регион:</strong>             Россия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Саратов, городской округ Саратов, Россия<br>             Уверенность геокодирования: 3/10         </small>     </div>     </div>`)[0];
+                popup_dad523b83593e6b3df948a7811181d31.setContent(html_626ff03c23499173554b3217cb81d408);
+            
+        
+
+        marker_2bbd3831c0b7243141308958179d4275.bindPopup(popup_dad523b83593e6b3df948a7811181d31)
+        ;
+
+        
+    
+    
+            marker_2bbd3831c0b7243141308958179d4275.bindTooltip(
+                `<div>
+                     Саратов, Россия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2bbd3831c0b7243141308958179d4275.setIcon(icon_7be3945925eb13cbba9e06d4cd9a4265);
+            
+    
+            var marker_45692aac63369127cf11f36fcf2774c3 = L.marker(
+                [52.01812, 47.819141],
+                {
+}
+            ).addTo(marker_cluster_18b9414b69397a51dca439a8b83756c3);
+        
+    
+            var icon_9a48f5e30238dbed4fc4779c6dcaceab = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8c900121643b395560c2b37aa0fb028f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_c018b0cf2d2aa01305964a03cd1e769b = $(`<div id="html_c018b0cf2d2aa01305964a03cd1e769b" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Балаково         </h4>         <p><strong>Страна:</strong>             Россия         </p>         <p><strong>Регион:</strong>             Россия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Балаково, Балаковский район, Россия<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_8c900121643b395560c2b37aa0fb028f.setContent(html_c018b0cf2d2aa01305964a03cd1e769b);
+            
+        
+
+        marker_45692aac63369127cf11f36fcf2774c3.bindPopup(popup_8c900121643b395560c2b37aa0fb028f)
+        ;
+
+        
+    
+    
+            marker_45692aac63369127cf11f36fcf2774c3.bindTooltip(
+                `<div>
+                     Балаково, Россия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_45692aac63369127cf11f36fcf2774c3.setIcon(icon_9a48f5e30238dbed4fc4779c6dcaceab);
+            
+    
+            var marker_cf95ca6cd1fb2c4fdb3bc6074e23ac0d = L.marker(
+                [53.1956255, 50.1014927],
+                {
+}
+            ).addTo(marker_cluster_18b9414b69397a51dca439a8b83756c3);
+        
+    
+            var icon_8473626778513d87ec0e7d0a8e5fda6a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8d8fc81a4256d87745657da3f23a3fda = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4140fe2d31d88dc29b7eb274a9d0e4af = $(`<div id="html_4140fe2d31d88dc29b7eb274a9d0e4af" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Самара         </h4>         <p><strong>Страна:</strong>             Россия         </p>         <p><strong>Регион:</strong>             Россия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Самара, городской округ Самара, Россия<br>             Уверенность геокодирования: 2/10         </small>     </div>     </div>`)[0];
+                popup_8d8fc81a4256d87745657da3f23a3fda.setContent(html_4140fe2d31d88dc29b7eb274a9d0e4af);
+            
+        
+
+        marker_cf95ca6cd1fb2c4fdb3bc6074e23ac0d.bindPopup(popup_8d8fc81a4256d87745657da3f23a3fda)
+        ;
+
+        
+    
+    
+            marker_cf95ca6cd1fb2c4fdb3bc6074e23ac0d.bindTooltip(
+                `<div>
+                     Самара, Россия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cf95ca6cd1fb2c4fdb3bc6074e23ac0d.setIcon(icon_8473626778513d87ec0e7d0a8e5fda6a);
+            
+    
+            var marker_f7ab6ea4df0928d24730851620d8be71 = L.marker(
+                [56.1288899, 40.4075203],
+                {
+}
+            ).addTo(marker_cluster_18b9414b69397a51dca439a8b83756c3);
+        
+    
+            var icon_6ce59fdeb8027322e508ce9d35c60e85 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0157c51b47d471c7c47c2557e5b39f38 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_a01ca59d04a773aa4a0289b5c6e1ba3d = $(`<div id="html_a01ca59d04a773aa4a0289b5c6e1ba3d" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Владимир         </h4>         <p><strong>Страна:</strong>             Россия         </p>         <p><strong>Регион:</strong>             Россия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Владимир, городской округ Владимир, Россия<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_0157c51b47d471c7c47c2557e5b39f38.setContent(html_a01ca59d04a773aa4a0289b5c6e1ba3d);
+            
+        
+
+        marker_f7ab6ea4df0928d24730851620d8be71.bindPopup(popup_0157c51b47d471c7c47c2557e5b39f38)
+        ;
+
+        
+    
+    
+            marker_f7ab6ea4df0928d24730851620d8be71.bindTooltip(
+                `<div>
+                     Владимир, Россия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f7ab6ea4df0928d24730851620d8be71.setIcon(icon_6ce59fdeb8027322e508ce9d35c60e85);
+            
+    
+            var marker_290e59b4f57cdc670c4a5c8b38d9df87 = L.marker(
+                [51.6605982, 39.2005858],
+                {
+}
+            ).addTo(marker_cluster_18b9414b69397a51dca439a8b83756c3);
+        
+    
+            var icon_0c008cd8e36ca8163a6483d034d9720f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_22ccd84969c0a17e1cc48e8f5b640130 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_218a067e8c1d3245fe8449bf1220e606 = $(`<div id="html_218a067e8c1d3245fe8449bf1220e606" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Воронеж         </h4>         <p><strong>Страна:</strong>             Россия         </p>         <p><strong>Регион:</strong>             Россия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Воронеж, городской округ Воронеж, Россия<br>             Уверенность геокодирования: 2/10         </small>     </div>     </div>`)[0];
+                popup_22ccd84969c0a17e1cc48e8f5b640130.setContent(html_218a067e8c1d3245fe8449bf1220e606);
+            
+        
+
+        marker_290e59b4f57cdc670c4a5c8b38d9df87.bindPopup(popup_22ccd84969c0a17e1cc48e8f5b640130)
+        ;
+
+        
+    
+    
+            marker_290e59b4f57cdc670c4a5c8b38d9df87.bindTooltip(
+                `<div>
+                     Воронеж, Россия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_290e59b4f57cdc670c4a5c8b38d9df87.setIcon(icon_0c008cd8e36ca8163a6483d034d9720f);
+            
+    
+            var marker_ab49e0c2ed7bcdb479e3dd7a23e88ac7 = L.marker(
+                [44.5609447, 38.0766832],
+                {
+}
+            ).addTo(marker_cluster_18b9414b69397a51dca439a8b83756c3);
+        
+    
+            var icon_52d90296aa6c70a417cd0cd747354716 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f3eb354f1561a402cd87c2973db0d798 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_db8ce6590788ee0f48016c4a6bdf2d33 = $(`<div id="html_db8ce6590788ee0f48016c4a6bdf2d33" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Геленджик         </h4>         <p><strong>Страна:</strong>             Россия         </p>         <p><strong>Регион:</strong>             Россия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Геленджик, городской округ Геленджик, Россия<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_f3eb354f1561a402cd87c2973db0d798.setContent(html_db8ce6590788ee0f48016c4a6bdf2d33);
+            
+        
+
+        marker_ab49e0c2ed7bcdb479e3dd7a23e88ac7.bindPopup(popup_f3eb354f1561a402cd87c2973db0d798)
+        ;
+
+        
+    
+    
+            marker_ab49e0c2ed7bcdb479e3dd7a23e88ac7.bindTooltip(
+                `<div>
+                     Геленджик, Россия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ab49e0c2ed7bcdb479e3dd7a23e88ac7.setIcon(icon_52d90296aa6c70a417cd0cd747354716);
+            
+    
+            var marker_f161788339163b957efc297869703bb5 = L.marker(
+                [43.5854823, 39.723109],
+                {
+}
+            ).addTo(marker_cluster_18b9414b69397a51dca439a8b83756c3);
+        
+    
+            var icon_77235565adfa7b1d5a602c93773b699a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9e1f595eac7473cdcb0afd10beb972be = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_facea3ea83db4a2e425c0e65560b73ae = $(`<div id="html_facea3ea83db4a2e425c0e65560b73ae" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Сочи         </h4>         <p><strong>Страна:</strong>             Россия         </p>         <p><strong>Регион:</strong>             Россия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Сочи, городской округ Сочи, Россия<br>             Уверенность геокодирования: 1/10         </small>     </div>     </div>`)[0];
+                popup_9e1f595eac7473cdcb0afd10beb972be.setContent(html_facea3ea83db4a2e425c0e65560b73ae);
+            
+        
+
+        marker_f161788339163b957efc297869703bb5.bindPopup(popup_9e1f595eac7473cdcb0afd10beb972be)
+        ;
+
+        
+    
+    
+            marker_f161788339163b957efc297869703bb5.bindTooltip(
+                `<div>
+                     Сочи, Россия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f161788339163b957efc297869703bb5.setIcon(icon_77235565adfa7b1d5a602c93773b699a);
+            
+    
+            var marker_392bdccf258321fd7c9a1a3dbc6de332 = L.marker(
+                [45.0351532, 38.9772396],
+                {
+}
+            ).addTo(marker_cluster_18b9414b69397a51dca439a8b83756c3);
+        
+    
+            var icon_7de47374eb8c5cfcb4f396c7231192eb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d720a3482c8971edd22b667a9e3e5d74 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_4bc2f48b2f33ab0b6c71d5c2eb580777 = $(`<div id="html_4bc2f48b2f33ab0b6c71d5c2eb580777" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Краснодар         </h4>         <p><strong>Страна:</strong>             Россия         </p>         <p><strong>Регион:</strong>             Россия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Краснодар, городской округ Краснодар, Россия<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_d720a3482c8971edd22b667a9e3e5d74.setContent(html_4bc2f48b2f33ab0b6c71d5c2eb580777);
+            
+        
+
+        marker_392bdccf258321fd7c9a1a3dbc6de332.bindPopup(popup_d720a3482c8971edd22b667a9e3e5d74)
+        ;
+
+        
+    
+    
+            marker_392bdccf258321fd7c9a1a3dbc6de332.bindTooltip(
+                `<div>
+                     Краснодар, Россия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_392bdccf258321fd7c9a1a3dbc6de332.setIcon(icon_7de47374eb8c5cfcb4f396c7231192eb);
+            
+    
+            var marker_1fac2144dc7b3f4dd8623672d0849d42 = L.marker(
+                [44.894272, 37.316887],
+                {
+}
+            ).addTo(marker_cluster_18b9414b69397a51dca439a8b83756c3);
+        
+    
+            var icon_36dfe01f9ede6c57155aca1c349a1ea9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_be3e336667deb46183e5205537a5b1f5 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_025f25454d9c2802bce6778aaefc6d85 = $(`<div id="html_025f25454d9c2802bce6778aaefc6d85" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Анапа         </h4>         <p><strong>Страна:</strong>             Россия         </p>         <p><strong>Регион:</strong>             Россия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Анапа, муниципальный округ Анапа, Россия<br>             Уверенность геокодирования: 6/10         </small>     </div>     </div>`)[0];
+                popup_be3e336667deb46183e5205537a5b1f5.setContent(html_025f25454d9c2802bce6778aaefc6d85);
+            
+        
+
+        marker_1fac2144dc7b3f4dd8623672d0849d42.bindPopup(popup_be3e336667deb46183e5205537a5b1f5)
+        ;
+
+        
+    
+    
+            marker_1fac2144dc7b3f4dd8623672d0849d42.bindTooltip(
+                `<div>
+                     Анапа, Россия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1fac2144dc7b3f4dd8623672d0849d42.setIcon(icon_36dfe01f9ede6c57155aca1c349a1ea9);
+            
+    
+            var marker_6fc923ae9ee896c56edf093180ef40e3 = L.marker(
+                [47.2222596, 39.7198736],
+                {
+}
+            ).addTo(marker_cluster_18b9414b69397a51dca439a8b83756c3);
+        
+    
+            var icon_628b5d906286992e09676ce85fabdcfd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "plane",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ea50607f00b01a72d46bee8a676abaa7 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_ee182c3c0a3666f3642816dfddd67206 = $(`<div id="html_ee182c3c0a3666f3642816dfddd67206" style="width: 100.0%; height: 100.0%;">     <div style="width: 280px; font-family: Arial, sans-serif;">         <h4 style="margin-bottom: 8px;">             Ростов-на-Дону         </h4>         <p><strong>Страна:</strong>             Россия         </p>         <p><strong>Регион:</strong>             Россия         </p>         <p><strong>Количество посещений:</strong>             1         </p>                  <hr>         <small>             Найдено как: Ростов-на-Дону, городской округ Ростов-на-Дону, Россия<br>             Уверенность геокодирования: 4/10         </small>     </div>     </div>`)[0];
+                popup_ea50607f00b01a72d46bee8a676abaa7.setContent(html_ee182c3c0a3666f3642816dfddd67206);
+            
+        
+
+        marker_6fc923ae9ee896c56edf093180ef40e3.bindPopup(popup_ea50607f00b01a72d46bee8a676abaa7)
+        ;
+
+        
+    
+    
+            marker_6fc923ae9ee896c56edf093180ef40e3.bindTooltip(
+                `<div>
+                     Ростов-на-Дону, Россия
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6fc923ae9ee896c56edf093180ef40e3.setIcon(icon_628b5d906286992e09676ce85fabdcfd);
+            
+    
+            marker_cluster_18b9414b69397a51dca439a8b83756c3.addTo(feature_group_9e148a3c9487ed0715468138fd1e0923);
+        
+    
+            feature_group_9e148a3c9487ed0715468138fd1e0923.addTo(map_ef3bc0326203a35bb35e0c9e51bd4f89);
+        
+    
+            map_ef3bc0326203a35bb35e0c9e51bd4f89.fitBounds(
+                [[-27.5973002, -117.885359], [60.4515932, 121.4700152]],
+                {}
+            );
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topright",
+  "title": "\u0420\u0430\u0437\u0432\u0435\u0440\u043d\u0443\u0442\u044c \u043a\u0430\u0440\u0442\u0443",
+  "titleCancel": "\u0417\u0430\u043a\u0440\u044b\u0442\u044c \u043f\u043e\u043b\u043d\u043e\u044d\u043a\u0440\u0430\u043d\u043d\u044b\u0439 \u0440\u0435\u0436\u0438\u043c",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_ef3bc0326203a35bb35e0c9e51bd4f89);
+        
+    
+            var tile_layer_d3297e3b571d1a9f70f39e9c4d92dd59 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_fd6872c770624470018d277f0225859e = new L.Control.MiniMap(
+                tile_layer_d3297e3b571d1a9f70f39e9c4d92dd59,
+                {
+  "position": "bottomright",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": true,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_ef3bc0326203a35bb35e0c9e51bd4f89.addControl(mini_map_fd6872c770624470018d277f0225859e);
+        
+    
+            var layer_control_a4261dd0f1d9c707529253105a14320f_layers = {
+                base_layers : {
+                    "OpenStreetMap" : tile_layer_7ee58bc7c15f93ba3524b121f580de82,
+                    "\u0421\u0432\u0435\u0442\u043b\u0430\u044f \u043a\u0430\u0440\u0442\u0430" : tile_layer_c26a2cc361e0da6241f40957d7c4bc17,
+                },
+                overlays :  {
+                    "\u0417\u0430\u0440\u0443\u0431\u0435\u0436\u043d\u044b\u0435 \u043f\u043e\u0435\u0437\u0434\u043a\u0438" : feature_group_fc82fabd08f915e6e2268281ac067905,
+                    "\u0420\u043e\u0441\u0441\u0438\u044f" : feature_group_9e148a3c9487ed0715468138fd1e0923,
+                },
+            };
+            let layer_control_a4261dd0f1d9c707529253105a14320f = L.control.layers(
+                layer_control_a4261dd0f1d9c707529253105a14320f_layers.base_layers,
+                layer_control_a4261dd0f1d9c707529253105a14320f_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_ef3bc0326203a35bb35e0c9e51bd4f89);
+
+        
+</script>
+</html>
